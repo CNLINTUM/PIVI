@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PIVI: Coherent 3D Scene Forecasting for Robotic Manipulation</title>
+<meta name="description" content="PIVI is a 4D world model that answers any pixel with its metric 3D future, keeps co-moving points coherent with Rigid Motion Coupling, and guides a robot policy in closed loop.">
+<meta name="theme-color" content="#16171d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PIVI: Coherent 3D Scene Forecasting for Robotic Manipulation">
+<meta property="og:description" content="Point at any pixel and see its metric 3D future. Rigid Motion Coupling runs live in your browser.">
+<meta property="og:url" content="https://cnlintum.github.io/PIVI/">
+<meta property="og:image" content="https://cnlintum.github.io/PIVI/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="modulepreload" href="assets/js/stage.js">
+</head>
+<body>
+<a class="skip" href="#try">Skip the tour</a>
+
+<header class="nav" id="nav">
+  <a class="nav-name" href="#top">PIVI</a>
+  <nav aria-label="Sections"><a href="#ask">1 Ask</a><a href="#together">2 Move as one</a><a href="#act">3 Act</a><a href="#video">Video</a><a href="#cite">Cite</a></nav>
+</header>
+
+<main id="top">
+<!-- one continuous shot: photo, points, forecast, policy -->
+<section class="story" id="story" aria-label="How PIVI works, one decision of a real Franka arm">
+  <div class="stage-pin">
+    <canvas id="story-gl" aria-hidden="true"></canvas>
+    <img class="stage-poster" id="story-poster" src="data/fr3_drawer_now.webp" width="848" height="480" alt="Franka arm reaching into a drawer with a cup">
+    <div class="stage-labels" id="story-labels" aria-hidden="true"></div>
+    <div class="ask" id="story-ask" hidden><b></b></div>
+    <div class="legend" id="story-legend" hidden><span id="legend-a">now</span><i id="legend-bar"></i><span id="legend-b">stage end</span></div>
+    <div class="hud" id="story-hud" hidden><span class="hud-k">bending of the cup, before and after RMC</span><span class="hud-v"><b id="hud-raw">0.0</b><span class="hud-arrow">→</span><b id="hud-ref">0.0</b> mm</span></div>
+    <p class="provenance" id="story-prov">Real Franka FR3, held-out demonstration. All points and tracks come from the model.</p>
+    <ol class="rail" id="rail" aria-hidden="true"></ol>
+  </div>
+  <div class="story-steps">
+    <div class="step hero" data-step="0">
+      <div class="hero-in">
+        <h1><span class="wordmark">PIVI</span><span class="h1-sub">Coherent 3D Scene Forecasting for Robotic Manipulation</span></h1>
+        <p class="lede"><b>Don’t render the future. Ask it.</b><br>A robot must know how things will move together. PIVI tells it, for any point it looks at.</p>
+        <p class="authors">
+          <span>Penglin Li<sup>1,*</sup></span><span>Weihang Li<sup>1,2,*</sup></span><span>Guangming Wang<sup>3,†</sup></span><span>Wanli Ma<sup>3</sup></span><span>Qizhen Ying<sup>4</sup></span><span>Yuan Feng<sup>1</sup></span><span>Brian Sheil<sup>3</sup></span><span>Benjamin Busam<sup>1,2</sup></span>
+        </p>
+        <p class="affils">
+          <span><sup>1</sup><img src="assets/img/tum.svg" alt="" class="lg-tum">Technical University of Munich</span><span><sup>2</sup><img src="assets/img/mcml.png" alt="" class="lg-mcml">MCML</span><span><sup>3</sup><img src="assets/img/cambridge.png" alt="" class="lg-cam">University of Cambridge</span><span><sup>4</sup><img src="assets/img/oxford.png" alt="" class="lg-ox">University of Oxford</span>
+          <span class="marks"><sup>*</sup>Equal contribution</span><span class="marks"><sup>†</sup>Corresponding author</span>
+        </p>
+        <div class="links">
+          <span class="btn btn-off" role="note">arXiv <em>soon</em></span>
+          <a class="btn btn-hot" href="#try">Try it live</a>
+          <a class="btn" href="#video">Video</a>
+          <a class="btn" href="#cite">BibTeX</a>
+        </div>
+      </div>
+      <p class="scroll-hint" aria-hidden="true"><b>Touch a point. Drag to look around. Scroll to dive in.</b><span></span></p>
+    </div>
+
+    <div class="step" data-step="1"><div class="cap"><h2>Ask about any pixel</h2><p>Video models draw everything. Gripper models forecast only the hand. PIVI answers what you ask: a pixel and a time.</p><p class="quote">put the cup in the bottom drawer of the cabinet and close it</p></div></div>
+    <div class="step" data-step="2"><div class="cap"><h2>A photo becomes a measured world</h2><p>One camera, no depth sensor. Every answer is a position in metres. A small grid square is 10 cm.</p></div></div>
+    <div class="step" data-step="3"><div class="cap"><h2>Every point gets a future</h2><p>All in one pass. But points that answer alone disagree, and the cup falls apart.</p></div></div>
+    <div class="step" data-step="4"><div class="cap"><h2>It finds what belongs together</h2><p>It never saw a mask of the cup or the table. It learned them from motion.</p></div></div>
+    <div class="step" data-step="5"><div class="cap"><h2>The cup knows it is held</h2><p>Ask the cup: it lights up with the gripper that holds it. The table stays dark.</p></div></div>
+    <div class="step" data-step="6"><div class="cap"><h2>So it moves as one</h2><p>Rigid Motion Coupling pulls these points into one shared motion. The cup stays a cup.</p></div></div>
+    <div class="step" data-step="7"><div class="cap"><h2>The robot gets a plan</h2><p>The policy reads tracks like these and moves. Then PIVI looks again.</p></div></div>
+  </div>
+</section>
+
+<!-- three ideas, three gains -->
+<section class="facts" aria-label="Three ideas">
+  <div class="wrap wide">
+    <h2 class="facts-h">Three ideas. Three gains.</h2>
+    <a class="fact f1" href="#ask"><b><i>nearly</i>20<small>×</small></b><div><h3>Ask only what matters</h3><p>One pass instead of 20 diffusion steps: a forecast takes 26 ms, nearly 20× faster than RoboFlow4D. Fast enough to look again after every move.</p></div></a>
+    <a class="fact f2 r" href="#together"><b><i>almost</i>2<small>×</small></b><div><h3>Let things move as one</h3><p>Without RMC, objects in the forecast bend almost twice as much. And nobody has to label them.</p></div></a>
+    <a class="fact f3" href="#act"><b>96<small>%</small></b><div><h3>Act on the forecast</h3><p>Success on LIBERO with only 0.39 B parameters, above π₀ (94 %, 3.3 B) and UniVLA (95 %, 7 B). On a real arm: 20 of 40 trials instead of 9.</p></div></a>
+  </div>
+</section>
+
+<!-- instrument bench -->
+<section class="chapter c1" id="ask"><div class="wrap wide"><p>1</p><h2>Ask</h2><span>The future is too big to paint. So ask for the part you need.</span></div></section>
+
+<section class="sec dark" id="try" aria-labelledby="try-h">
+  <div class="wrap wide">
+    <div class="head-row"><div class="sec-head"><h2 id="try-h">Every point has a future. Touch one.</h2></div>
+    <div class="scene-tabs" role="tablist" aria-label="Scene" id="scene-tabs"></div></div>
+    <div class="explore">
+      <div class="photo-pane" id="photo-pane">
+        <img id="photo-img" src="data/fr3_drawer_now.webp" width="848" height="480" alt="Input photo of the selected scene">
+        <canvas id="photo-ov" width="848" height="480" tabindex="0" aria-label="Photo. Click or use the arrow keys to choose a pixel."></canvas>
+        <p class="pane-tag">touch any point</p><p class="photo-lang" id="photo-lang"></p>
+      </div>
+      <div class="gl-pane" id="explore-pane" tabindex="0" aria-label="3D view. Drag to rotate, arrow keys also work.">
+        <canvas id="explore-gl"></canvas><p class="pane-tag">drag to rotate</p>
+        <div class="readout" id="readout" aria-live="polite"></div>
+        <div class="pane-actions"><button type="button" class="mini hot" id="ex-play">Play the future</button><button type="button" class="mini" id="ex-reset">Reset view</button></div>
+      </div>
+    </div>
+    <div class="controls two">
+      <fieldset class="seg"><legend>Color</legend><label><input type="radio" name="ex-color" value="rgb" checked><span>Photo</span></label><label><input type="radio" name="ex-color" value="pca"><span>Groups</span></label><label><input type="radio" name="ex-color" value="aff"><span>Moves with it</span></label></fieldset>
+      <fieldset class="seg"><legend>Tracks</legend><label><input type="radio" name="ex-cov" value="all" checked><span>Robot and object</span></label><label><input type="radio" name="ex-cov" value="grip"><span>Robot only</span></label><label><input type="radio" name="ex-cov" value="one"><span>One point</span></label></fieldset>
+    </div>
+  </div>
+</section>
+
+<!-- photo, edge to edge -->
+<section class="reality" id="reality" aria-labelledby="rea-h">
+  <div class="wipe" id="wipe-box">
+    <canvas id="wipe-cv" aria-hidden="true"></canvas>
+    <div class="wipe-knob" id="wipe-knob" aria-hidden="true"><i></i></div>
+    <input class="wipe-r" type="range" id="wipe-r" min="2" max="98" value="50" aria-label="Wipe between the forecast and the recorded future">
+    <h2 id="rea-h">Forecast<span>Reality</span></h2>
+    <p class="wipe-cap"><em id="wipe-lang"></em><br>Yellow dots: where PIVI said the points would be. Behind them: the recorded demonstration, <b id="wipe-t"></b>.</p>
+    <div class="wipe-tabs" role="tablist" aria-label="Scene" id="wipe-tabs"></div>
+  </div>
+</section>
+
+<!-- blueprint -->
+<section class="blue" id="queries" aria-labelledby="q-h">
+  <div class="wrap wide q-grid">
+    <div class="q-left"><h2 id="q-h">Well-placed points beat more points</h2><p>At the hand, 366 well-placed points match 1024, in about half the time. Choose at run time, without retraining.</p><div class="q-opts" id="q-opts"></div></div>
+    <canvas id="q-cv" class="q-cv" aria-label="Query layout drawn on a LIBERO-Spatial camera image"></canvas>
+    <div class="q-right"><div class="q-num"><span>time</span><b><i id="q-ms">16.8</i> ms</b><u><s id="q-ms-b"></s></u></div><div class="q-num"><span>gripper error</span><b><i id="q-err">0.94</i> cm</b><u><s id="q-err-b"></s></u></div><p class="q-say" id="q-say"></p><p class="q-src">Next second on LIBERO-Spatial, RTX PRO 6000</p></div>
+  </div>
+</section>
+
+<!-- race band -->
+<section class="racebox" id="c-race" aria-labelledby="race-h"><div class="wrap wide"><h2 id="race-h">While RoboFlow4D thinks once, PIVI looks 19 times</h2><div class="plot"></div></div></section>
+
+<section class="chapter c2" id="together"><div class="wrap wide"><p>2</p><h2>Move as one</h2><span>A cup is not a cloud of points. A forecast that forgets this is useless to a hand.</span></div></section>
+
+<!-- repair lab -->
+<section class="sec lab-sec" id="repair" aria-labelledby="rep-h">
+  <div class="wrap wide">
+    <div class="sec-head"><h2 id="rep-h">Break it. RMC puts it back together.</h2></div>
+    <div class="rep">
+      <div class="rep-p bad" id="rep-a"><canvas></canvas><p class="rep-t">before RMC</p><p class="rep-v"><b id="rep-va">…</b><span>mm of bending</span></p></div>
+      <div class="rep-p good" id="rep-b"><canvas></canvas><p class="rep-t">after RMC</p><p class="rep-v"><b id="rep-vb">…</b><span>mm of bending</span></p></div>
+    </div>
+    <div class="rep-ui">
+      <button type="button" class="big-btn" id="rep-shake">Shake the forecast</button>
+      <label class="rng"><span>Error per point <output id="rep-so">none</output></span><input type="range" id="rep-s" min="0" max="5" step="0.5" value="0"></label>
+      <label class="rng"><span>RMC strength <output id="rep-go">0.75, learned</output></span><input type="range" id="rep-g" min="0" max="1" step="0.01" value="0.75"></label>
+    </div>
+    <p class="rep-def">Bending: how much the distances between the cup’s points change by the end of the stage.</p>
+    <p class="rep-live"><b id="live-ms">…</b> <span id="live-where">for the rigid fits, computed on your own graphics card right now.</span> <span id="live-match"></span></p>
+  </div>
+</section>
+
+<!-- plum: coherence -->
+<section class="sec plum" id="coherence" aria-labelledby="coh-h">
+  <div class="wrap wide">
+    <div class="sec-head"><h2 id="coh-h">Robots follow the motion, not the point</h2><p>Move all points 5 cm together: success stays at 43 %. Shake every point apart by the same 5 cm: it drops to 29 %.</p></div>
+    <div class="coh">
+      <div class="gl-pane" id="coh-pane" tabindex="0" aria-label="Goal flow on StackCube with added error. Drag to rotate."><canvas id="coh-gl"></canvas><p class="pane-tag">StackCube goal flow</p><p class="coh-big"><b id="coh-v">29.0</b><span>% success</span></p></div>
+      <div class="coh-side">
+        <fieldset class="seg vert"><legend>The error is</legend><label><input type="radio" name="coh" value="iid" checked><span>random for every point</span></label><label><input type="radio" name="coh" value="shared"><span>one shift for all points</span></label><label><input type="radio" name="coh" value="point"><span>one fixed shift per point</span></label><label><input type="radio" name="coh" value="key"><span>one shift per moment</span></label></fieldset>
+        <label class="rng"><span>Size <output id="coh-o">5 cm</output></span><input type="range" id="coh-s" min="0" max="6" step="1" value="5"></label>
+        <figure class="chart mini" id="c-coh"><figcaption><b>Measured success (%)</b></figcaption><div class="plot"></div></figure>
+      </div>
+    </div>
+    <p class="note">DP w/ PIVI on StackCube, 300 paired episodes per dot. A dash means: not tested at this size.</p>
+  </div>
+</section>
+
+<section class="chapter c3" id="act"><div class="wrap wide"><p>3</p><h2>Act</h2><span>A forecast earns its place when the robot succeeds with it.</span></div></section>
+
+<!-- theatre -->
+<section class="sec dark black" id="loop" aria-labelledby="loop-h">
+  <div class="wrap wide">
+    <div class="sec-head mid"><h2 id="loop-h">A fresh forecast for every decision</h2><p>Drag to look around. Pull the timeline.</p></div>
+    <div class="loop-pane" id="loop-pane" tabindex="0" aria-label="3D replay. Drag to rotate.">
+      <canvas id="loop-gl"></canvas>
+      <canvas class="inset" id="loop-inset" width="384" height="384" aria-label="Camera view of the episode"></canvas>
+      <p class="pane-tag" id="loop-tag"></p><p class="loop-lang" id="loop-lang"></p>
+      <div class="loop-ui" data-noorbit><button type="button" class="round" id="loop-play" aria-label="Play">▶</button><div class="tl"><input type="range" id="loop-t" min="0" max="10" step="1" value="0" aria-label="Decision"><div class="tl-marks" id="tl-marks" aria-hidden="true"></div></div><span class="tl-read" id="tl-read"></span></div>
+    </div>
+    <div class="strip"><div class="ep-tabs" role="tablist" aria-label="Episode" id="ep-tabs"></div></div>
+    <p class="note">DP w/ PIVI. White line: where the gripper really went. Shown: the first successful episode of each task, in benchmark order.</p>
+  </div>
+</section>
+
+<!-- photo cards -->
+<section class="realbot" id="real" aria-labelledby="real-h">
+  <div class="wrap wide">
+    <div class="real-top"><h2 id="real-h">On a real arm: <em id="real-x">20 successes instead of 9</em></h2><fieldset class="seg ink"><legend class="vh">Policy</legend><label><input type="radio" name="rb" value="DP" checked><span>DP</span></label><label><input type="radio" name="rb" value="DiT"><span>DiT</span></label></fieldset></div>
+    <div class="cards" id="real-cards"></div>
+    <p class="real-sum" id="real-sum"></p>
+  </div>
+</section>
+
+<!-- editorial charts -->
+<section class="sec" id="results" aria-labelledby="res-h">
+  <div class="wrap wide">
+    <div class="sec-head"><h2 id="res-h">No smaller model does better</h2></div>
+    <div class="res-grid">
+      <figure class="chart span2" id="c-pareto"><figcaption><b>96 % with 0.39 B parameters, above models up to 19 times larger</b><span>LIBERO average success (%). Published results; inputs and training differ.</span></figcaption><div class="plot"></div></figure>
+    </div>
+    <details class="tables"><summary>Result tables</summary><div class="tbls" id="tbls"></div></details>
+  </div>
+</section>
+
+<!-- cinema -->
+<section class="cinema" id="video" aria-label="Video"><video class="film" controls preload="none" playsinline poster="assets/img/video_poster.jpg" width="1920" height="1080"><source src="assets/video/pivi.mp4" type="video/mp4"></video></section>
+
+<section class="sec cite" id="cite" aria-label="Abstract and BibTeX">
+  <div class="wrap">
+    <details class="abs"><summary>Read the abstract</summary><p>Predictive world models for robotic manipulation face a trade-off between computational cost and physical fidelity. While generative video and latent models require heavy computation and lack metric 3D precision, point-based approaches either compute dense flow across static backgrounds or track isolated query points without capturing the coherent motion of interacting scenes. We introduce PIVI, a 4D world model that predicts metric 3D scene motion at arbitrary query locations in a single feed-forward pass. By separating scene encoding from trajectory decoding, PIVI focuses computation selectively on interacting bodies. To capture the intrinsic co-motion of the physical world without object masks, we introduce Rigid Motion Coupling (RMC), which estimates pairwise motion affinities and pulls point predictions towards shared rigid motions via differentiable registration. PIVI integrates physically coherent trajectories as an explicit 3D goal flow to guide a closed-loop action policy. Across simulation benchmarks, PIVI achieves success rates of 96.1% on LIBERO and 87.2% on ManiSkill3 while running nearly 20× faster than Diffusion Transformer-based baselines. On a Franka arm, PIVI turns coherent 3D scene forecasts into real-time guidance at 10 Hz, outperforming the evaluated real-world baselines in success rate and efficiency, with a success rate exceeding that of the Diffusion-Transformer baseline by over 2×.</p></details>
+    <h2 class="bib-h">BibTeX</h2>
+    <div class="bib"><pre><code id="bib">@article{li2026pivi,
+  title   = {PIVI: Coherent 3D Scene Forecasting for Robotic Manipulation},
+  author  = {Li, Penglin and Li, Weihang and Wang, Guangming and Ma, Wanli and
+             Ying, Qizhen and Feng, Yuan and Sheil, Brian and Busam, Benjamin},
+  year    = {2026}
+}</code></pre><button type="button" class="mini light" id="bib-copy">Copy</button></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><p>The 3D renderer, the RMC shader and all charts were written for this page, without libraries.</p></div></footer>
+<div class="tip" id="tip" role="status" hidden></div>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
