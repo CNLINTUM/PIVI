@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=13">
+<link rel="stylesheet" href="assets/css/style.css?v=15">
 <link rel="modulepreload" href="assets/js/stage.js">
 </head>
 <body>
@@ -148,8 +148,8 @@
       <button type="button" class="big-btn" id="rep-shake">Shake every point by 5 cm</button>
       <label class="rng"><span>RMC strength <output id="rep-go">0.75, learned</output></span><input type="range" id="rep-g" min="0" max="1" step="0.01" value="0.75"></label>
     </div>
-    <p class="rep-def">Bending: how much the distances between the cup’s points change by the end of the stage.</p>
-    <p class="rep-live" id="live-where">Computed live on your graphics card.</p>
+    <p class="rep-def">Bending: how much the distances between the cup’s points change by the end of the stage. The 5 cm are exaggerated to make it visible. <span id="live-where">Computed live on your graphics card.</span></p>
+    <div class="rep-succ"><p>What 5 cm errors do to success</p><span><b>42.3 %</b>no error</span><span><b>43.3 %</b>all points off together</span><span class="low"><b>29.0 %</b>each point off on its own</span><em>StackCube, 300 episodes each. RMC is not applied after the error.</em></div>
   </div>
 </section>
 
