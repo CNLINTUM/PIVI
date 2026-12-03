@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=11">
+<link rel="stylesheet" href="assets/css/style.css?v=12">
 <link rel="modulepreload" href="assets/js/stage.js">
 </head>
 <body>
@@ -141,16 +141,15 @@
   <div class="wrap wide">
     <div class="sec-head"><h2 id="rep-h">Break it. RMC puts it back together.</h2></div>
     <div class="rep">
-      <div class="rep-p bad" id="rep-a"><canvas></canvas><p class="rep-t">before RMC</p><p class="rep-v"><b id="rep-va">…</b><span>mm of bending</span></p></div>
-      <div class="rep-p good" id="rep-b"><canvas></canvas><p class="rep-t">after RMC</p><p class="rep-v"><b id="rep-vb">…</b><span>mm of bending</span></p></div>
+      <div class="rep-p bad" id="rep-a"><canvas></canvas><span class="lab rep-lab">cup</span><p class="rep-t">before RMC</p><p class="rep-v"><b id="rep-va">…</b><span>mm of bending</span></p></div>
+      <div class="rep-p good" id="rep-b"><canvas></canvas><span class="lab rep-lab">cup</span><p class="rep-t">after RMC</p><p class="rep-v"><b id="rep-vb">…</b><span>mm of bending</span></p></div>
     </div>
     <div class="rep-ui">
-      <button type="button" class="big-btn" id="rep-shake">Shake the forecast</button>
-      <label class="rng"><span>Error per point <output id="rep-so">none</output></span><input type="range" id="rep-s" min="0" max="5" step="0.5" value="0"></label>
+      <button type="button" class="big-btn" id="rep-shake">Shake every point by 5 cm</button>
       <label class="rng"><span>RMC strength <output id="rep-go">0.75, learned</output></span><input type="range" id="rep-g" min="0" max="1" step="0.01" value="0.75"></label>
     </div>
     <p class="rep-def">Bending: how much the distances between the cup’s points change by the end of the stage.</p>
-    <p class="rep-live"><b id="live-ms">…</b> <span id="live-where">for the rigid fits, computed on your own graphics card right now.</span> <span id="live-match"></span></p>
+    <p class="rep-live" id="live-where">Computed live on your graphics card.</p>
   </div>
 </section>
 
@@ -235,6 +234,6 @@
 
 <footer class="foot"><div class="wrap"><p>The 3D renderer, the RMC shader and all charts were written for this page, without libraries.</p></div></footer>
 <div class="tip" id="tip" role="status" hidden></div>
-<script type="module" src="assets/js/main.js?v=11"></script>
+<script type="module" src="assets/js/main.js?v=12"></script>
 </body>
 </html>
