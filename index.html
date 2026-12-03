@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=15">
+<link rel="stylesheet" href="assets/css/style.css?v=16">
 <link rel="modulepreload" href="assets/js/stage.js">
 </head>
 <body>
@@ -67,8 +67,7 @@
     <div class="step" data-step="1"><div class="cap"><h2>Ask about any pixel</h2><p>Video models draw everything. Gripper models forecast only the hand. PIVI answers what you ask: a pixel and a time.</p><p class="quote">put the cup in the bottom drawer of the cabinet and close it</p></div></div>
     <div class="step" data-step="2"><div class="cap"><h2>A photo becomes a measured world</h2><p>One camera, no depth sensor. Every answer is a position in metres. A small grid square is 10 cm.</p></div></div>
     <div class="step" data-step="3"><div class="cap"><h2>Every point gets a future</h2><p>All in one pass. But points that answer alone disagree, and the cup falls apart.</p></div></div>
-    <div class="step" data-step="4"><div class="cap"><h2>It finds what belongs together</h2><p>It never saw a mask of the cup or the table. It learned them from motion.</p></div></div>
-    <div class="step" data-step="5"><div class="cap"><h2>The cup knows it is held</h2><p>Ask the cup: it lights up with the gripper that holds it. The table stays dark.</p></div></div>
+    <div class="step two" data-step="4"><div class="cap"><h2>It finds what belongs together</h2><p>It never saw a mask, it learned this from motion. Ask the cup: the gripper that holds it lights up, the table stays dark.</p></div></div>
     <div class="step" data-step="6"><div class="cap"><h2>So it moves as one</h2><p>Rigid Motion Coupling pulls these points into one shared motion. The cup stays a cup.</p></div></div>
     <div class="step" data-step="7"><div class="cap"><h2>The robot gets a plan</h2><p>The policy reads tracks like these and moves. Then PIVI looks again.</p></div></div>
   </div>
@@ -78,9 +77,9 @@
 <section class="facts" aria-label="Three ideas">
   <div class="wrap wide">
     <h2 class="facts-h">Three ideas. Three gains.</h2>
-    <a class="fact f1" href="#ask"><b><i>nearly</i>20<small>×</small></b><div><h3>Answer in one pass</h3><p>RoboFlow4D needs 20 diffusion steps, PIVI one pass: 26 ms instead of 509 ms, and for more points. Fast enough to look again after every move.</p></div></a>
-    <a class="fact f2 r" href="#together"><b><i>almost</i>2<small>×</small></b><div><h3>Let things move as one</h3><p>Without RMC, objects in the forecast bend almost twice as much. And nobody has to label them.</p></div></a>
-    <a class="fact f3" href="#act"><b>96<small>%</small></b><div><h3>Act on the forecast</h3><p>Success on LIBERO with only 0.39 B parameters, above π₀ (94 %, 3.3 B) and UniVLA (95 %, 7 B). On a real arm: 20 of 40 trials instead of 9.</p></div></a>
+    <a class="fact f1" href="#ask"><b><i>nearly</i>20<small>×</small><em>faster</em></b><div><h3>Answer in one pass</h3><p>RoboFlow4D needs 20 diffusion steps, PIVI one pass: 26 ms instead of 509 ms, and for more points. Fast enough to look again after every move.</p></div></a>
+    <a class="fact f2 r" href="#together"><b><i>almost</i>2<small>×</small><em>less bending</em></b><div><h3>Let things move as one</h3><p>Without RMC, objects in the forecast bend almost twice as much. And nobody has to label them.</p></div></a>
+    <a class="fact f3" href="#act"><b>96<small>%</small><em>success</em></b><div><h3>Act on the forecast</h3><p>Success on LIBERO with only 0.39 B parameters, above π₀ (94 %, 3.3 B) and UniVLA (95 %, 7 B). On a real arm: 20 of 40 trials instead of 9.</p></div></a>
   </div>
 </section>
 
@@ -118,6 +117,7 @@
     <input class="wipe-r" type="range" id="wipe-r" min="2" max="98" value="50" aria-label="Wipe between the forecast and the recorded future">
     <h2 id="rea-h">Forecast<span>Reality</span></h2>
     <p class="wipe-cap"><em id="wipe-lang"></em><br>Yellow dots: where PIVI said the points would be. Behind them: the recorded demonstration, <b id="wipe-t"></b>.</p>
+    <div class="wipe-num"><p class="warn" id="wipe-warn" hidden>Model error: the real drawer stays closed</p><p><b>4.4 cm</b>gripper error at the end of a stage, average of the four tasks</p><p><b>14.7 cm</b>if we forecast that nothing moves</p></div>
     <div class="wipe-tabs" role="tablist" aria-label="Scene" id="wipe-tabs"></div>
   </div>
 </section>
@@ -139,7 +139,7 @@
 <!-- repair lab -->
 <section class="sec lab-sec" id="repair" aria-labelledby="rep-h">
   <div class="wrap wide">
-    <div class="sec-head"><h2 id="rep-h">Break it. RMC puts it back together.</h2></div>
+    <div class="sec-head"><h2 id="rep-h">Break it. RMC keeps it together.</h2></div>
     <div class="rep">
       <div class="rep-p bad" id="rep-a"><canvas></canvas><span class="lab rep-lab">cup</span><p class="rep-t">before RMC</p><p class="rep-v"><b id="rep-va">…</b><span>mm of bending</span></p></div>
       <div class="rep-p good" id="rep-b"><canvas></canvas><span class="lab rep-lab">cup</span><p class="rep-t">after RMC</p><p class="rep-v"><b id="rep-vb">…</b><span>mm of bending</span></p></div>
@@ -234,6 +234,6 @@
 
 <footer class="foot"><div class="wrap"><p>The 3D renderer, the RMC shader and all charts were written for this page, without libraries.</p></div></footer>
 <div class="tip" id="tip" role="status" hidden></div>
-<script type="module" src="assets/js/main.js?v=13"></script>
+<script type="module" src="assets/js/main.js?v=16"></script>
 </body>
 </html>

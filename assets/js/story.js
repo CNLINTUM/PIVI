@@ -40,7 +40,7 @@ export async function story() {
   ];
   const NUM = ['photo', 'lift', 'refine', 'track', 'head', 'alpha', 'mixPca', 'mixAff', 'grid', 'glow', 'bloom', 'size', 'dim', 'off', 'width', 'pglow', 'fill'];
   let pY = 0, mx = 0, my = 0, smx = 0, smy = 0, cur = -1, narrow = false;
-  const read = () => { const y = -sec.getBoundingClientRect().top; let i = steps.length - 1; while (i > 0 && steps[i].offsetTop > y) i--; const h = i ? sec.querySelector('.stage-pin').offsetHeight : steps[0].offsetHeight; pY = clamp(i + (y - steps[i].offsetTop) / h, 0, keys.length - 0.4); };
+  const read = () => { const y = -sec.getBoundingClientRect().top; let i = steps.length - 1; while (i > 0 && steps[i].offsetTop > y) i--; const h = i ? sec.querySelector('.stage-pin').offsetHeight : steps[0].offsetHeight, at = +steps[i].dataset.step, next = i + 1 < steps.length ? +steps[i + 1].dataset.step : keys.length; pY = clamp(Math.min(at + (y - steps[i].offsetTop) / h, next), 0, keys.length - 0.4); };
   addEventListener('scroll', read, { passive: true }); addEventListener('resize', read); read();
   if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
   // drag to orbit, hover to ask
@@ -126,7 +126,7 @@ export async function story() {
     st.draw(t);
     // overlays
     const n = clamp(Math.round(step), 0, keys.length - 1);
-    if (n !== cur) { cur = n; [...rail.children].forEach((e, i) => e.classList.toggle('on', i === n - 1)); sec.dataset.step = n; plStep(n); }
+    if (n !== cur) { cur = n; [...rail.children].forEach((e, i) => e.classList.toggle('on', n > 0 && i === steps.findLastIndex((x) => +x.dataset.step <= n) - 1)); sec.dataset.step = n; plStep(n); }
     const bo = narrow || !PT[n] || !map.clientWidth ? 0 : clamp(1.35 - Math.abs(step - n) * 2.6, 0, 1) * (n === 7 ? clamp((7.15 - step) / 0.15, 0, 1) : 1);
     bsv.style.opacity = bo; if (bo > 0.01) { const R0 = pin.getBoundingClientRect(), P0 = part[PLN[n][0]].part.getBoundingClientRect(), x0 = P0.left - R0.left, y0 = P0.top + P0.height / 2 - R0.top, X = s.refine > 0.5 ? d.xh : d.xf, kk = n === 7 ? d.K - 1 : 0; bl.forEach(([l, c], i) => { const q = PT[n][i], u = q === undefined ? null : st.project(pos(X, q, kk, d.K)), ok = u && u[0] > 0.02 && u[0] * cv.clientWidth < x0 - 10 && u[1] > 0.08 && u[1] < 0.97; l.style.opacity = c.style.opacity = ok ? 1 : 0; if (!ok) return; const x = u[0] * cv.clientWidth, y = u[1] * cv.clientHeight; l.setAttribute('x1', x0); l.setAttribute('y1', y0); l.setAttribute('x2', x); l.setAttribute('y2', y); c.setAttribute('cx', x); c.setAttribute('cy', y); }); }
     const lg = step > 2.55 && step < 3.6 ? 'time' : step > 4.5 && step < 5.5 ? 'aff' : step > 5.6 && step < 7.1 ? 'time' : '';
