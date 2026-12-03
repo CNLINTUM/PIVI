@@ -2,6 +2,8 @@ import { Stage, V, Orbit, sph, toSph } from './stage.js';
 import { loadScene, affinity, containTan, coverTan, lerp, ease, clamp, reduced, loop, pos } from './scene.js';
 
 const TASKS = [['drawer', 'Cup into drawer'], ['pick_place', 'Pick and place'], ['cup_insertion', 'Cup insertion'], ['close_drawer', 'Close drawer']];
+// first point shown where the pack marks no object points: the cup in the gripper (photo pixel)
+const START = { cup_insertion: [471, 302] };
 const $ = (id) => document.getElementById(id);
 
 const plasma = (t) => { const c = [[13, 8, 135], [84, 2, 163], [139, 10, 165], [185, 50, 137], [219, 92, 104], [244, 136, 73], [254, 188, 43], [240, 249, 33]]; const x = clamp(t, 0, 1) * 7, i = Math.min(6, Math.floor(x)), f = x - i; return `rgb(${c[i].map((v, k) => Math.round(v + (c[i + 1][k] - v) * f)).join(',')})`; };
@@ -28,13 +30,17 @@ export async function explore() {
     const focus = lerp(d.pivot, pos(d.xh, d.obj, 0, K), 0.5);
     home = { photo: toSph(d.eye, V.add(d.eye, V.mul(d.fwd, 1.05))), free: { pivot: focus, az: toSph(d.eye, focus).az + 0.42, el: 0.42, dist: 1.02 } };
     view = { ...home.free, pivot: [...home.free.pivot] }; fly = reduced.matches ? 1 : 0; play = 0;
-    select(d.obj); coverage();
+    select(START[d.key] ? near(...START[d.key]) : d.obj); coverage();
   }
   function select(i) { q = i; A = affinity(d, q); grp = []; for (let p = 0; p < d.N; p++) if (A[p] > 0.5) grp.push(p); st.setAff(A); readout(); }
   function coverage() { st.setAmp(Float32Array.from(d.trk, (t) => (cov === 'all' ? 1 : cov === 'one' ? 0 : d.cls[t] === 1 ? 1 : 0))); }
   function readout() {
-    const { K } = d, p0 = pos(ref, q, 0, K), p1 = pos(ref, q, K - 1, K), dd = V.len(V.sub(p1, p0)) * 100, n = grp.length - 1;
-    $('readout').innerHTML = `<b>${dd < 2 ? 'stays' : `moves ${dd.toFixed(0)} cm`}</b><span>${n > 0 ? `together with ${n} points` : 'on its own'}</span>`;
+    const { K } = d, p0 = pos(ref, q, 0, K), p1 = pos(ref, q, K - 1, K), dd = V.len(V.sub(p1, p0)) * 100;
+    // who is in the group: its robot points (mostly within 20 cm = the gripper), else its object points
+    const n = [0, 0, 0]; let nearR = 0; for (const p of grp) { if (p === q) continue; n[d.cls[p]]++; if (d.cls[p] === 1 && V.len(V.sub(pos(ref, p, 0, K), p0)) < 0.2) nearR++; }
+    const all = n[0] + n[1] + n[2], who = dd < 2 || !all ? '' : d.cls[q] === 1 ? (n[2] > 5 ? 'together with the object' : 'together with the robot') : n[1] > 0.3 * all ? (nearR > 0.5 * n[1] ? 'together with the gripper' : 'together with the robot') : n[2] > 0.3 * all ? (d.cls[q] === 2 ? 'together with the rest of it' : 'together with the object') : '';
+    const wrong = d.key === 'close_drawer' && d.cls[q] === 2 && dd >= 2;
+    $('readout').innerHTML = `<b>${dd < 2 ? 'stays' : `ends ${dd.toFixed(0)} cm away`}</b><span>${who}</span>${wrong ? '<span class="warn">Model error: the real drawer stays closed</span>' : ''}`;
     overlay();
   }
   // ---- photo overlay: the query, its track and the affinity, drawn in the image ----

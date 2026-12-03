@@ -9,7 +9,7 @@ else story().catch((e) => fail('story', e));
 // light sections are filled at once, so that the page height is final; the 3D ones start when they come near
 real(); results(); queries().catch((e) => fail('queries', e));
 const lazy = (id, mod, fn) => { const el = document.getElementById(id); let done = false; onVisible(el, (v) => { if (!v || done) return; done = true; import(mod).then((m) => m[fn]()).catch((e) => fail(id, e)); }, '700px'); };
-if (gl) { lazy('try', './explore.js', 'explore'); lazy('repair', './repair.js', 'repair'); lazy('loop', './loops.js', 'loops'); lazy('coherence', './coherence.js?v=3', 'coherence'); }
+if (gl) { lazy('try', './explore.js?v=11', 'explore'); lazy('repair', './repair.js', 'repair'); lazy('loop', './loops.js', 'loops'); lazy('coherence', './coherence.js?v=3', 'coherence'); }
 lazy('reality', './wipe.js', 'wipe');
 const nav = document.getElementById('nav'), st = document.getElementById('story'); const upd = () => nav.classList.toggle('solid', st.getBoundingClientRect().bottom < innerHeight); addEventListener('scroll', upd, { passive: true }); upd();
 const links = [...nav.querySelectorAll('nav a')]; links.forEach((a) => { const t = document.querySelector(a.getAttribute('href')); if (t) new IntersectionObserver((es) => es.forEach((e) => a.classList.toggle('on', e.isIntersecting)), { rootMargin: '-45% 0px -50% 0px' }).observe(t); });
