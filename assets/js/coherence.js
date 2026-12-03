@@ -22,7 +22,7 @@ export async function coherence() {
   document.querySelectorAll('input[name=coh]').forEach((i) => i.addEventListener('change', () => { kind = i.value; target(); }));
   $('coh-s').addEventListener('input', (e) => { si = +e.target.value; $('coh-o').textContent = `${SIG[si]} cm`; target(); });
   function chart() {
-    const W = 420, H = 230, L = 34, R = 100, T = 10, B = 34, X = (v) => L + (W - L - R) * Math.sqrt(v / 10), Y = (v) => T + (H - T - B) * (1 - (v - 24) / 26);
+    const box = $('c-coh').querySelector('.plot'); box.innerHTML = ''; const H = 230, W = innerWidth > 1000 && box.clientHeight > 60 ? Math.round(Math.min(900, Math.max(400, H * box.clientWidth / box.clientHeight))) : 420, L = 34, R = 100, T = 10, B = 34, X = (v) => L + (W - L - R) * Math.sqrt(v / 10), Y = (v) => T + (H - T - B) * (1 - (v - 24) / 26);
     const col = { iid: 'var(--c-bad)', shared: 'var(--c-ours)', point: 'var(--c-b)', key: 'var(--c-c)' };
     let o = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="StackCube success against error size for four error structures">`;
     for (const y of [25, 30, 35, 40, 45, 50]) o += `<line x1="${L}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}" class="gr"/><text x="${L - 6}" y="${Y(y) + 4}" class="ax" text-anchor="end">${y}</text>`;

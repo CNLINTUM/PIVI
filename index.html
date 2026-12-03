@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 <link rel="modulepreload" href="assets/js/stage.js">
 </head>
 <body>
@@ -184,6 +184,15 @@
   </div>
 </section>
 
+<!-- scoreboard -->
+<section class="score" id="score" aria-labelledby="sc-h">
+  <div class="wrap wide">
+    <div class="sc-head"><h2 id="sc-h">A small model against giants</h2><p>Success in simulation (%). Small number: model size in billions of parameters.</p></div>
+    <div class="boards" id="boards"></div>
+    <p class="note">Published results; inputs and training differ. † trained with 1000 demonstrations instead of 100. RoboDojo: PIVI learns from 100 demonstrations of the task, π₀ and π<sub>0.5</sub> from 3,500 of all tasks. Shown: two of the four tasks we tested. On the other two PIVI solves none, so it averages 15.3 % over all four (π<sub>0.5</sub>: 16.7 %).</p>
+  </div>
+</section>
+
 <!-- photo cards -->
 <section class="realbot" id="real" aria-labelledby="real-h">
   <div class="wrap wide">
@@ -198,7 +207,7 @@
   <div class="wrap wide">
     <div class="sec-head"><h2 id="res-h">No smaller model does better</h2></div>
     <div class="res-grid">
-      <figure class="chart span2" id="c-pareto"><figcaption><b>96 % with 0.39 B parameters, above models up to 19 times larger</b><span>LIBERO average success (%). Published results; inputs and training differ.</span></figcaption><div class="plot"></div></figure>
+      <figure class="chart span2" id="c-pareto"><figcaption><b>96 % with 0.39 B parameters, above models up to 19 times larger</b><span>LIBERO average success (%). Selected published results; inputs and training differ.</span></figcaption><div class="plot"></div></figure>
     </div>
     <details class="tables"><summary>Result tables</summary><div class="tbls" id="tbls"></div></details>
   </div>
@@ -223,6 +232,6 @@
 
 <footer class="foot"><div class="wrap"><p>The 3D renderer, the RMC shader and all charts were written for this page, without libraries.</p></div></footer>
 <div class="tip" id="tip" role="status" hidden></div>
-<script type="module" src="assets/js/main.js"></script>
+<script type="module" src="assets/js/main.js?v=4"></script>
 </body>
 </html>
