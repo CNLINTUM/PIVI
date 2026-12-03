@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<link rel="stylesheet" href="assets/css/style.css?v=10">
 <link rel="modulepreload" href="assets/js/stage.js">
 </head>
 <body>
@@ -36,6 +36,8 @@
     <div class="legend" id="story-legend" hidden><span id="legend-a">now</span><i id="legend-bar"></i><span id="legend-b">stage end</span></div>
     <div class="hud" id="story-hud" hidden><span class="hud-k">bending of the cup, before and after RMC</span><span class="hud-v"><b id="hud-raw">0.0</b><span class="hud-arrow">→</span><b id="hud-ref">0.0</b> mm</span></div>
     <p class="provenance" id="story-prov">Real Franka FR3, held-out demonstration. All points and tracks come from the model.</p>
+    <svg class="pl-beams" id="pl-beams" aria-hidden="true"></svg>
+    <div class="pl" id="pl" aria-hidden="true"><div class="pl-map" id="pl-map"></div></div>
     <ol class="rail" id="rail" aria-hidden="true"></ol>
   </div>
   <div class="story-steps">
@@ -233,6 +235,6 @@
 
 <footer class="foot"><div class="wrap"><p>The 3D renderer, the RMC shader and all charts were written for this page, without libraries.</p></div></footer>
 <div class="tip" id="tip" role="status" hidden></div>
-<script type="module" src="assets/js/main.js?v=4"></script>
+<script type="module" src="assets/js/main.js?v=10"></script>
 </body>
 </html>

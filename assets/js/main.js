@@ -1,4 +1,4 @@
-import { story } from './story.js';
+import { story } from './story.js?v=10';
 import { onVisible } from './scene.js';
 import { real, results } from './results.js?v=4';
 import { queries } from './queries.js';

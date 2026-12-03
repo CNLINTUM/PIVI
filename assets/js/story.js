@@ -56,6 +56,22 @@ export async function story() {
   const tCup = tag('cup', 'l-hot'), tGrip = tag('gripper', 'l-hot'), tTab = tag('table', 'l-cold');
   const qGrip = nearest(d, (q) => d.cls[q] === 1 && Math.abs(d.px[q * 2] - d.px[qCup * 2]) < 60 && d.px[q * 2 + 1] < d.px[qCup * 2 + 1] && d.px[q * 2 + 1] > d.px[qCup * 2 + 1] - 95);
   const t0 = performance.now() / 1000;
+  // the method figure beside the story: the parts that act in the current step leave the figure and point at what they compute
+  const FW = 2460, FH = 1562, PB = { Ht: [50, 155, 345, 445], Query: [730, 84, 1070, 238], Fusion: [360, 430, 675, 665], F: [360, 682, 675, 832], Decoder: [735, 256, 1075, 664], Heads: [1086, 200, 1346, 616], Emb: [1100, 274, 1340, 357], Raw: [1362, 290, 1714, 640], Refined: [1760, 290, 2110, 640], Aff: [2146, 145, 2452, 305], Prec: [2146, 350, 2452, 450], Fit: [2146, 458, 2452, 560], Gate: [2146, 570, 2452, 712], Gt: [1985, 985, 2362, 1146], Enc: [1346, 985, 1846, 1146], DP: [503, 1255, 895, 1352], Chunk: [900, 1235, 1235, 1345] };
+  const PLN = { 1: ['Query', 'Ht'], 2: ['F', 'Fusion'], 3: ['Decoder', 'Raw'], 4: ['Emb', 'Heads'], 5: ['Aff', 'Emb'], 6: ['Prec', 'Fit', 'Gate', 'Refined'], 7: ['Gt', 'Enc', 'DP', 'Chunk'] };
+  const plEl = document.getElementById('pl'), map = document.getElementById('pl-map'), bsv = document.getElementById('pl-beams'), NS = 'http://www.w3.org/2000/svg', part = {};
+  for (const [k, [x0, y0, x1, y1]] of Object.entries(PB)) for (const c of ['hole', 'part']) { const e = document.createElement('i'); e.className = 'pl-' + c; e.style.cssText = `left:${x0 / FW * 100}%;top:${y0 / FH * 100}%;width:${(x1 - x0) / FW * 100}%;height:${(y1 - y0) / FH * 100}%;background-size:${FW / (x1 - x0) * 100}% ${FH / (y1 - y0) * 100}%;background-position:${x0 / (FW - x1 + x0) * 100}% ${y0 / (FH - y1 + y0) * 100}%`; map.append(e); (part[k] ||= {})[c] = e; }
+  const bl = Array.from({ length: 6 }, () => { const l = document.createElementNS(NS, 'line'), c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 4); bsv.append(l, c); return [l, c]; });
+  const some = (a, k) => Array.from({ length: Math.min(k, a.length) }, (_, i) => a[Math.floor(i * a.length / Math.min(k, a.length))]), cls = (c) => [...d.trk].filter((q) => d.cls[q] === c);
+  const PT = { 1: some(samples, 6), 2: some(samples, 6), 3: some(samples.filter((q) => d.cls[q] > 0), 6), 4: [qCup, ...some(cls(1), 3), ...stat.slice(0, 2)], 5: [qCup, ...some(top, 5)], 6: some(grp, 6), 7: some(cls(1).concat(grp), 6) };
+  const plStep = (n) => {
+    const o = PLN[n]; plEl.classList.toggle('on', !!o); if (!o) return; const W = map.clientWidth, H = map.clientHeight; if (!W) return;
+    const u = parseFloat(getComputedStyle(plEl).width) / 29, z = u * (o.length > 3 ? (n === 7 ? 0.039 : 0.046) : 0.052), gap = u * 0.9, room = cv.clientHeight - (plEl.offsetTop + H) - u * 3;
+    for (const [k, e] of Object.entries(part)) { const on = o.includes(k); e.part.classList.toggle('lit', on); e.hole.classList.toggle('lit', on); if (!on) e.part.style.transform = ''; }
+    let x = W, y = H + gap * 1.5, wide = 0; // columns under the figure, filled from the right
+    o.forEach((k) => { const [x0, y0, x1, y1] = PB[k], w = (x1 - x0) * z, h = (y1 - y0) * z; if (y + h > H + room && y > H + gap * 1.6) { x -= wide + gap; y = H + gap * 1.5; wide = 0; } const px = x0 / FW * W, py = y0 / FH * H; part[k].part.style.transform = `translate(${(x - w - px).toFixed(1)}px,${(y - py).toFixed(1)}px) scale(${(w / ((x1 - x0) / FW * W)).toFixed(3)})`; y += h + gap; wide = Math.max(wide, w); });
+  };
+  addEventListener('resize', () => { if (cur > 0) plStep(cur); });
   cv.addEventListener('webglcontextlost', () => poster.classList.remove('gone'));
   poster.classList.add('gone'); sec.classList.add('ready');
 
@@ -75,7 +91,7 @@ export async function story() {
     if (narrow) cam.dist *= 1 + 0.25 * free;
     const eye = sph(cam), tanPhoto = narrow ? lerp(coverTan(d, asp), containTan(d, asp), 0.6) : coverTan(d, asp);
     st.cam.eye = eye; st.cam.target = cam.pivot; st.cam.up = V.norm(lerp([0, 0, 1], d.up, ph)); st.cam.tan = lerp(narrow ? 0.62 : 0.5, tanPhoto, ph);
-    st.cam.ox = narrow ? 0 : v.off; st.cam.oy = narrow ? lerp(0.34, 0.2, free) : 0;
+    const side = innerWidth > 1100 && innerHeight >= 540, OF = (K, i) => K.off * (side && i >= 2 ? 0.4 : 1); st.cam.ox = narrow ? 0 : lerp(OF(A0, a), OF(B0, b), f); st.cam.oy = narrow ? lerp(0.34, 0.2, free) : 0;
     // state
     Object.assign(s, { photo: v.photo, photoMix: 0, photoGain: 0.92, photoSat: 1, lift: v.lift, refine: v.refine, track: v.track, head: v.head, alpha: v.alpha, mixPca: v.mixPca, mixAff: v.mixAff, grid: v.grid, glow: v.glow, bloom: v.bloom, size: v.size * (narrow ? 1.25 : 1), dim: v.dim, moving: 1, width: v.width, move: 0, reveal: 1, sel: -1, headGlow: 0, tint: 0, tail: 0, pglow: v.pglow, fill: d.fill ? v.fill : 0, fillSize: 0.0052, fillDim: Math.max(0.55, v.dim), white: 0 });
     if (!d.fill) s.size = v.size * 1.4;
@@ -110,7 +126,9 @@ export async function story() {
     st.draw(t);
     // overlays
     const n = clamp(Math.round(step), 0, keys.length - 1);
-    if (n !== cur) { cur = n; [...rail.children].forEach((e, i) => e.classList.toggle('on', i === n - 1)); sec.dataset.step = n; }
+    if (n !== cur) { cur = n; [...rail.children].forEach((e, i) => e.classList.toggle('on', i === n - 1)); sec.dataset.step = n; plStep(n); }
+    const bo = narrow || !PT[n] || !map.clientWidth ? 0 : clamp(1.35 - Math.abs(step - n) * 2.6, 0, 1) * (n === 7 ? clamp((7.15 - step) / 0.15, 0, 1) : 1);
+    bsv.style.opacity = bo; if (bo > 0.01) { const R0 = pin.getBoundingClientRect(), P0 = part[PLN[n][0]].part.getBoundingClientRect(), x0 = P0.left - R0.left, y0 = P0.top + P0.height / 2 - R0.top, X = s.refine > 0.5 ? d.xh : d.xf, kk = n === 7 ? d.K - 1 : 0; bl.forEach(([l, c], i) => { const q = PT[n][i], u = q === undefined ? null : st.project(pos(X, q, kk, d.K)), ok = u && u[0] > 0.02 && u[0] * cv.clientWidth < x0 - 10 && u[1] > 0.08 && u[1] < 0.97; l.style.opacity = c.style.opacity = ok ? 1 : 0; if (!ok) return; const x = u[0] * cv.clientWidth, y = u[1] * cv.clientHeight; l.setAttribute('x1', x0); l.setAttribute('y1', y0); l.setAttribute('x2', x); l.setAttribute('y2', y); c.setAttribute('cx', x); c.setAttribute('cy', y); }); }
     const lg = step > 2.55 && step < 3.6 ? 'time' : step > 4.5 && step < 5.5 ? 'aff' : step > 5.6 && step < 7.1 ? 'time' : '';
     legend.hidden = !lg; if (lg) { legend.className = 'legend ' + lg; la.textContent = lg === 'aff' ? 'apart' : 'now'; lb.textContent = lg === 'aff' ? 'together' : 'stage end'; lbar.className = lg; }
     const showHud = step > 5.65 && step < 6.6; hud.hidden = !showHud; if (showHud) { document.getElementById('hud-raw').textContent = e0.toFixed(1); document.getElementById('hud-ref').textContent = (e0 + (e1 - e0) * s.refine).toFixed(1); }
