@@ -8,8 +8,8 @@ function gauss(n, seed) { const o = new Float32Array(n); let s = seed >>> 0; con
 export async function repair() {
   const d = await loadScene('drawer'), { N, K } = d, A = affinity(d, d.obj), grp = []; for (let p = 0; p < N; p++) if (A[p] > 0.5 && d.cls[p] === 2) grp.push(p);
   const amp = Float32Array.from(d.trk, (q) => (A[q] > 0.3 ? 1 : 0.12)), raw = d.xf.slice(), xr = d.xr.slice(), ref = d.xh.slice(), raw4 = to4(raw, N * K), ref4 = to4(ref, N * K), sRaw = raw.slice(), sRef = ref.slice();
-  const rgb = d.rgb.slice(); for (let p = 0; p < N; p++) if (d.cls[p] === 2) rgb.set([255, 214, 64], p * 3); // the cup stands out
-  const fill = d.fill && { ...d.fill, rgb: d.fill.rgb.slice() }; if (fill?.cls) for (let p = 0; p < fill.n; p++) if (fill.cls[p] === 2) fill.rgb.set([255, 214, 64], p * 3);
+  const rgb = d.rgb.slice(); for (let p = 0; p < N; p++) if (d.cls[p] === 2) rgb.set([70, 235, 255], p * 3); // the cup stands out
+  const fill = d.fill && { ...d.fill, rgb: d.fill.rgb.slice() }; if (fill?.cls) for (let p = 0; p < fill.n; p++) if (fill.cls[p] === 2) fill.rgb.set([70, 235, 255], p * 3);
   const mk = (id, t4) => { const st = new Stage($(id).querySelector('canvas'), { maxDpr: 1.5 }); st.setCloud({ n: N, pos: d.x0, plane: d.plane, rgb, cls: d.cls }); st.setFill(fill); st.setTracks({ N, K, raw: t4, ref: t4, rows: d.trk, rel: d.meta.rel }); st.setAmp(amp); return st; };
   const a = mk('rep-a', raw4), b = mk('rep-b', ref4); Object.assign(a.s, { bgA: [0.2, 0.1, 0.13], bgB: [0.07, 0.035, 0.05] }); Object.assign(b.s, { bgA: [0.08, 0.16, 0.14], bgB: [0.03, 0.06, 0.055] });
   for (const st of [a, b]) Object.assign(st.s, { alpha: 0.6, dim: 0.35, moving: 1, track: 1, head: 1, width: 2.1, glow: 0.6, pglow: 0.1, bloom: 0.7, size: 0.0042, fill: d.fill ? 0.4 : 0, fillDim: 0.35, fillSize: 0.0046 });
