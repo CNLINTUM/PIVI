@@ -38,9 +38,9 @@ export async function explore() {
     const { K } = d, p0 = pos(ref, q, 0, K), p1 = pos(ref, q, K - 1, K), dd = V.len(V.sub(p1, p0)) * 100;
     // who is in the group: its robot points (mostly within 20 cm = the gripper), else its object points
     const n = [0, 0, 0]; let nearR = 0; for (const p of grp) { if (p === q) continue; n[d.cls[p]]++; if (d.cls[p] === 1 && V.len(V.sub(pos(ref, p, 0, K), p0)) < 0.2) nearR++; }
-    const all = n[0] + n[1] + n[2], who = dd < 2 || !all ? '' : d.cls[q] === 1 ? (n[2] > 5 ? 'together with the object' : 'together with the robot') : n[1] > 0.3 * all ? (nearR > 0.5 * n[1] ? 'together with the gripper' : 'together with the robot') : n[2] > 0.3 * all ? (d.cls[q] === 2 ? 'together with the rest of it' : 'together with the object') : '';
+    const all = n[0] + n[1] + n[2], who = dd < 2 || !all ? '' : d.cls[q] === 1 ? (n[2] > 5 ? 'together with the object' : 'together with the robot') : n[1] > 0.3 * all ? (nearR > 0.5 * n[1] ? 'together with the gripper' : 'together with the robot') : n[2] > 0.3 * all ? (d.cls[q] === 2 ? 'together with the rest of the object' : 'together with the object') : '';
     const wrong = d.key === 'close_drawer' && d.cls[q] === 2 && dd >= 2;
-    $('readout').innerHTML = `<b>${dd < 2 ? 'stays' : `ends ${dd.toFixed(0)} cm away`}</b><span>${who}</span>${wrong ? '<span class="warn">Model error: the real drawer stays closed</span>' : ''}`;
+    $('readout').innerHTML = `<b>${dd < 2 ? 'stays' : `ends ${dd.toFixed(0)} cm away`}</b><span>${dd < 2 ? 'until the end of the stage' : `by the end of the stage${who ? ', ' + who : ''}`}</span>${wrong ? '<span class="warn">Model error: the forecast pulls the drawer partly open again; the real one stays closed.</span>' : ''}`;
     overlay();
   }
   // ---- photo overlay: the query, its track and the affinity, drawn in the image ----

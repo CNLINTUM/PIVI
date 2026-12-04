@@ -27,14 +27,14 @@
 
 <main id="top">
 <!-- one continuous shot: photo, points, forecast, policy -->
-<section class="story" id="story" aria-label="How PIVI works, one decision of a real Franka arm">
+<section class="story" id="story" aria-label="How PIVI works, at one moment of a held-out demonstration on a real Franka FR3">
   <div class="stage-pin">
     <canvas id="story-gl" aria-hidden="true"></canvas>
     <img class="stage-poster" id="story-poster" src="data/fr3_drawer_now.webp" width="848" height="480" alt="Franka arm reaching into a drawer with a cup">
     <div class="stage-labels" id="story-labels" aria-hidden="true"></div>
     <div class="ask" id="story-ask" hidden><b></b></div>
     <div class="legend" id="story-legend" hidden><span id="legend-a">now</span><i id="legend-bar"></i><span id="legend-b">stage end</span></div>
-    <div class="hud" id="story-hud" hidden><span class="hud-k">bending of the cup, before and after RMC</span><span class="hud-v"><b id="hud-raw">0.0</b><span class="hud-arrow">→</span><b id="hud-ref">0.0</b> mm</span></div>
+    <div class="hud" id="story-hud" hidden><span class="hud-k">cup rigidity error, before and after RMC</span><span class="hud-v"><b id="hud-raw">0.0</b><span class="hud-arrow">→</span><b id="hud-ref">0.0</b> mm</span></div>
     <p class="provenance" id="story-prov">Real Franka FR3, held-out demonstration. All points and tracks come from the model.</p>
     <svg class="pl-beams" id="pl-beams" aria-hidden="true"></svg>
     <div class="pl" id="pl" aria-hidden="true"><div class="pl-map" id="pl-map"></div></div>
@@ -45,7 +45,7 @@
       <div class="hero-in">
         <h1><span class="wordmark">PIVI</span><span class="h1-sub">Coherent 3D Scene Forecasting for Robotic Manipulation</span></h1>
         <p class="lede"><b>We introduce a 4D world model that predicts metric 3D motion at any point, with physical constraints.</b></p>
-        <ul class="gains"><li><b>Fast</b>26 ms a forecast</li><li><b>Small</b>0.39 B parameters</li><li><b>Accurate</b>0.94 cm gripper error</li><li><b>Physical</b>rigid motion built in</li></ul>
+        <ul class="gains"><li><b>Fast</b>26 ms per forecast, RTX 5090</li><li><b>Small</b>0.39 B, policy included</li><li><b>Accurate</b>0.94 cm gripper error, next second</li><li><b>Physical</b>rigid motion built in</li></ul>
         <p class="authors">
           <span>Penglin Li<sup>1,*</sup></span><span>Weihang Li<sup>1,2,*</sup></span><span>Wanli Ma<sup>3,†</sup></span><span>Qizhen Ying<sup>4</sup></span><span>Yuan Feng<sup>1</sup></span><span>Brian Sheil<sup>3</sup></span><span>Guangming Wang<sup>3,†</sup></span><span>Benjamin Busam<sup>1,2</sup></span>
         </p>
@@ -56,7 +56,7 @@
         <div class="links">
           <span class="btn btn-off" role="note">arXiv <em>soon</em></span>
           <span class="btn btn-off" role="note">Code <em>soon</em></span>
-          <a class="btn btn-hot" href="#try">Try it live</a>
+          <a class="btn btn-hot" href="#try">Explore the forecasts</a>
           <a class="btn" href="#video">Video</a>
           <a class="btn" href="#cite">BibTeX</a>
         </div>
@@ -64,11 +64,11 @@
       <p class="scroll-hint" aria-hidden="true"><b>Touch a point. Drag to look around. Scroll to dive in.</b><span></span></p>
     </div>
 
-    <div class="step" data-step="1"><div class="cap"><h2>Ask about any pixel</h2><p>Video models draw everything. Gripper models forecast only the hand. PIVI answers what you ask: a pixel and a time.</p><p class="quote">put the cup in the bottom drawer of the cabinet and close it</p></div></div>
-    <div class="step" data-step="2"><div class="cap"><h2>A photo becomes a measured world</h2><p>One camera, no depth sensor. Every answer is a position in metres. A small grid square is 10 cm.</p></div></div>
-    <div class="step" data-step="3"><div class="cap"><h2>Every point gets a future</h2><p>All in one pass. But points that answer alone disagree, and the cup falls apart.</p></div></div>
+    <div class="step" data-step="1"><div class="cap"><h2>Ask about any pixel</h2><p>Video models draw everything. Models like RoboFlow4D forecast only the hand. PIVI answers what you ask: a pixel and a time.</p><p class="quote">put the cup in the bottom drawer of the cabinet and close it</p></div></div>
+    <div class="step" data-step="2"><div class="cap"><h2>A photo becomes a measured world</h2><p>One camera, no depth input. Every answer is a position in metres. A small grid square is 10 cm.</p></div></div>
+    <div class="step" data-step="3"><div class="cap"><h2>Every point gets a future</h2><p>All in one pass, up to the stage end: the next time the gripper opens or closes. But points that answer alone disagree, and the cup falls apart.</p></div></div>
     <div class="step two" data-step="4"><div class="cap"><h2>It finds what belongs together</h2><p>It never saw a mask, it learned this from motion. Ask the cup: the gripper that holds it lights up, the table stays dark.</p><figure class="aff-photo"><div class="ap-box"><img src="data/fr3_drawer_now.webp" alt="Camera photo of the same moment: the gripper holds the cup above the open drawer" width="848" height="480" loading="lazy"><svg viewBox="0 0 548 380" preserveAspectRatio="none" aria-hidden="true"><rect class="g" x="128" y="88" width="77" height="124" rx="12"/><rect class="c" x="150" y="192" width="72" height="68" rx="12"/></svg><span class="ap-l ap-g" aria-hidden="true">gripper</span><span class="ap-l ap-c" aria-hidden="true">cup</span><span class="ap-l ap-t" aria-hidden="true">table</span></div><figcaption>The same moment in the camera photo</figcaption></figure></div></div>
-    <div class="step" data-step="6"><div class="cap"><h2>So it moves as one</h2><p>Rigid Motion Coupling pulls these points into one shared motion. The cup stays a cup.</p></div></div>
+    <div class="step" data-step="6"><div class="cap"><h2>So it moves as one</h2><p>Rigid Motion Coupling (RMC) pulls these points towards one shared motion. The cup stays a cup.</p></div></div>
     <div class="step" data-step="7"><div class="cap"><h2>The robot gets a plan</h2><p>The policy reads tracks like these and moves. Then PIVI looks again.</p></div></div>
   </div>
 </section>
@@ -77,9 +77,9 @@
 <section class="facts" aria-label="Three ideas">
   <div class="wrap wide">
     <h2 class="facts-h">Three ideas. Three gains.</h2>
-    <a class="fact f1" href="#ask"><b><i>nearly</i>20<small>×</small><em>faster</em></b><div><h3>Answer in one pass</h3><p>RoboFlow4D needs 20 diffusion steps, PIVI one pass: 26 ms instead of 509 ms, and for more points. Fast enough to look again after every move.</p></div></a>
-    <div class="fact f2 r"><b><i>almost</i>2<small>×</small><em>less bending</em></b><div><h3>Let things move as one</h3><p>Without RMC, objects in the forecast bend almost twice as much. And nobody has to label them.</p></div></div>
-    <a class="fact f3" href="#act"><b>96<small>%</small><em>success</em></b><div><h3>Act on the forecast</h3><p>Success on LIBERO with only 0.39 B parameters, above π₀ (94&nbsp;%, 3.3 B) and UniVLA (95&nbsp;%, 7 B). On a real arm: 20 of 40 trials instead of 9.</p></div></a>
+    <a class="fact f1" href="#ask"><b><i>nearly</i>20<small>×</small><em>faster</em></b><div><h3>Answer in one pass</h3><p>RoboFlow4D needs 20 diffusion steps, PIVI one pass: 26 ms instead of 509 ms on the same RTX 5090, for 366 points instead of 100. Fast enough to look again after every move.</p></div></a>
+    <div class="fact f2 r"><b><i>almost</i>2<small>×</small><em>less bending</em></b><div><h3>Let things move as one</h3><p>Without RMC, objects in ManiSkill3 forecasts bend almost twice as much. And nobody has to label them.</p></div></div>
+    <a class="fact f3" href="#act"><b>96<small>%</small><em>success</em></b><div><h3>Act on the forecast</h3><p>Success on LIBERO with only 0.39 B parameters, above π₀ (94&nbsp;%, 3.3 B) and UniVLA (95&nbsp;%, 7 B). On a real arm: 20 of 40 trials, against 9 for the official Diffusion Policy.</p></div></a>
   </div>
 </section>
 
@@ -119,8 +119,8 @@
       <input class="wipe-r" type="range" id="wipe-r" min="2" max="98" value="50" aria-label="Wipe between the forecast and the recorded future">
     </div></div>
     <div class="wipe-bar">
-      <div class="wipe-txt"><p class="warn" id="wipe-warn" hidden>Model error: the real drawer stays closed</p><p class="wipe-cap"><em id="wipe-lang">put the cup in the bottom drawer of the cabinet and close it</em><br>Yellow dots: where PIVI said the points would be. Behind them: the recorded demonstration, <b id="wipe-t">3.9 s later</b>.</p></div>
-      <div class="wipe-num"><p><b>4.4 cm</b>gripper error at the end of a stage, average of the four tasks</p><p><b>14.7 cm</b>if we forecast that nothing moves</p></div>
+      <div class="wipe-txt"><p class="warn" id="wipe-warn" hidden>Model error: the forecast pulls the drawer partly open again; the real one stays closed.</p><p class="wipe-cap"><em id="wipe-lang">put the cup in the bottom drawer of the cabinet and close it</em><br>Yellow dots: where PIVI said the points would be. Behind them: the recorded demonstration, <b id="wipe-t">3.9 s later</b>.</p></div>
+      <div class="wipe-num"><p><b>4.4 cm</b>gripper error at the end of a stage, average over held-out demonstrations of the four tasks</p><p><b>14.7 cm</b>if we forecast that nothing moves</p></div>
     </div>
   </div>
 </section>
@@ -128,9 +128,9 @@
 <!-- blueprint -->
 <section class="blue" id="queries" aria-labelledby="q-h">
   <div class="wrap wide q-grid">
-    <div class="q-left"><h2 id="q-h">Well-placed points beat more points</h2><p>At the hand, 366 well-placed points match 1024, in about half the time. Choose at run time, without retraining.</p><div class="q-opts" id="q-opts"></div></div>
+    <div class="q-left"><h2 id="q-h">Well-placed points beat more points</h2><p>At the hand, 366 well-placed points match 1024 evenly spread ones, in about half the time. Choose the points at run time, without retraining.</p><div class="q-opts" id="q-opts"></div></div>
     <canvas id="q-cv" class="q-cv" aria-label="Query layout drawn on a LIBERO-Spatial camera image"></canvas>
-    <div class="q-right"><div class="q-num"><span>time</span><b><i id="q-ms">16.8</i> ms</b><u><s id="q-ms-b"></s></u></div><div class="q-num"><span>gripper error</span><b><i id="q-err">0.94</i> cm</b><u><s id="q-err-b"></s></u></div><p class="q-say" id="q-say"></p><p class="q-src">Next second on LIBERO-Spatial, RTX PRO 6000</p></div>
+    <div class="q-right"><div class="q-num"><span>time</span><b><i id="q-ms">16.8</i> ms</b><u><s id="q-ms-b"></s></u></div><div class="q-num"><span>gripper error</span><b><i id="q-err">0.94</i> cm</b><u><s id="q-err-b"></s></u></div><p class="q-say" id="q-say"></p><p class="q-src">Error over the next second on LIBERO-Spatial; time on an RTX PRO 6000</p></div>
   </div>
 </section>
 
@@ -147,7 +147,7 @@
       <div class="loop-ui" data-noorbit><button type="button" class="round" id="loop-play" aria-label="Play">▶</button><div class="tl"><input type="range" id="loop-t" min="0" max="10" step="1" value="0" aria-label="Decision"><div class="tl-marks" id="tl-marks" aria-hidden="true"></div></div><span class="tl-read" id="tl-read"></span></div>
     </div>
     <div class="strip"><div class="ep-tabs" role="tablist" aria-label="Episode" id="ep-tabs"></div></div>
-    <p class="note">DP w/ PIVI. White line: where the gripper really went. Shown: the first successful episode of each task, in benchmark order.</p>
+    <p class="note">Diffusion Policy (DP) w/ PIVI. White line: where the gripper really went. Shown: the first successful episode of each task, in the order of the evaluation start states.</p>
   </div>
 </section>
 
@@ -163,7 +163,7 @@
 <!-- photo cards -->
 <section class="realbot" id="real" aria-labelledby="real-h">
   <div class="wrap wide">
-    <div class="real-top"><h2 id="real-h">On a real arm: <em id="real-x">20 successes instead of 9</em></h2><fieldset class="seg ink"><legend class="vh">Policy</legend><label><input type="radio" name="rb" value="DP" checked><span>DP</span></label><label><input type="radio" name="rb" value="DiT"><span>DiT</span></label></fieldset></div>
+    <div class="real-top"><h2 id="real-h">On a real arm: <em id="real-x">20 of 40, against 9 for the official DP</em></h2><fieldset class="seg ink"><legend class="vh">Policy</legend><label><input type="radio" name="rb" value="DP" checked><span>DP</span></label><label><input type="radio" name="rb" value="DiT"><span>DiT</span></label></fieldset></div>
     <div class="cards" id="real-cards"></div>
     <p class="real-sum" id="real-sum"></p>
   </div>
@@ -174,7 +174,7 @@
   <div class="wrap wide">
     <div class="sec-head"><h2 id="res-h">No smaller model does better</h2></div>
     <div class="res-grid">
-      <figure class="chart span2" id="c-pareto"><figcaption><b>96&nbsp;% with 0.39 B parameters, above models up to 19 times larger</b><span>LIBERO average success (%). Selected published results; inputs and training differ.</span></figcaption><div class="plot"></div></figure>
+      <figure class="chart span2" id="c-pareto"><figcaption><b>96&nbsp;% with 0.39 B parameters, above multi-billion-parameter models such as π₀ and UniVLA</b><span>LIBERO average success (%). Selected published results; inputs and training differ.</span></figcaption><div class="plot"></div></figure>
     </div>
     <details class="tables"><summary>Result tables</summary><div class="tbls" id="tbls"></div></details>
   </div>
@@ -199,6 +199,6 @@
 
 <footer class="foot"><div class="wrap"><p>The 3D renderer and all charts were written for this page, without libraries.</p></div></footer>
 <div class="tip" id="tip" role="status" hidden></div>
-<script type="module" src="assets/js/main.js?v=26"></script>
+<script type="module" src="assets/js/main.js?v=28"></script>
 </body>
 </html>

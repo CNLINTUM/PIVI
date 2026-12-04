@@ -2,7 +2,7 @@ import { img, reduced, loop, ease, clamp } from './scene.js';
 const $ = (id) => document.getElementById(id);
 // measured on LIBERO-Spatial (paper, Section 4 and Fig. "Query layout at deployment"): time on an RTX PRO 6000, gripper error of the forecast
 const L = [['64', 'even grid', 12.6, 2.38], ['144', 'even grid', 12.9, 1.56], ['256', 'even grid', 15.0, 1.18], ['256', 'around the gripper', 15.0, 0.99], ['366', 'grid + around + on the gripper', 16.8, 0.94], ['1024', 'even grid', 30.8, 0.97]];
-const SAY = ['Very fast, but blind at the hand: 2.5× our error.', 'Still 1.7× our error.', 'Spread evenly, most points watch the table.', 'Same time, sharper: the points moved to the hand.', 'Our choice: sharpest at the hand, in 16.8\u00a0ms.', 'Almost 3× the points, almost 2× the time, no gain at the hand.'];
+const SAY = ['Very fast, but blind at the hand: 2.5× our default\'s error.', 'Still 1.7× our default\'s error.', 'Spread evenly, few points land on the hand.', 'Same time as 256 grid points, but sharper: the points moved to the hand.', 'Our choice: sharpest at the hand, in 16.8\u00a0ms.', 'Almost 3× our default\'s points, almost 2× its time, no gain at the hand.'];
 export async function queries() {
   const [lay, im] = await Promise.all([fetch('data/layout.json').then((r) => r.json()), img('data/layout.webp')]), cv = $('q-cv'), cx = cv.getContext('2d'), c = lay.center;
   const grid = (n) => Array.from({ length: n * n }, (_, i) => [((i % n) + 0.5) / n, (Math.floor(i / n) + 0.5) / n, 0]);

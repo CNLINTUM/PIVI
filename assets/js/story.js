@@ -15,7 +15,10 @@ export async function story() {
   st.gridC = [d.pivot[0], d.pivot[1], d.zt - 0.004]; st.gridR = 1.1;
   // selected point on the cup (object class), its affinity and its group
   const qCup = d.obj, A = affinity(d, qCup), grp = []; for (let p = 0; p < d.N; p++) if (A[p] > 0.5 && d.cls[p] === 2) grp.push(p);
-  const e0 = distError(d.xf, grp, d.K), e1 = distError(d.xh, grp, d.K);
+  // cup rigidity error as in the paper: mean |distance change| of two cup points from now to each later keyframe (mm)
+  const cupAll = []; for (let p = 0; p < d.N; p++) if (d.cls[p] === 2) cupAll.push(p);
+  const rigErr = (X) => { let sum = 0, cnt = 0; for (const i of cupAll) for (const j of cupAll) { if (i === j) continue; const d0 = V.len(V.sub(pos(X, i, 0, d.K), pos(X, j, 0, d.K))); for (let k = 1; k < d.K; k++) { sum += Math.abs(V.len(V.sub(pos(X, i, k, d.K), pos(X, j, k, d.K))) - d0); cnt++; } } return cnt ? sum / cnt * 1000 : 0; };
+  const e0 = rigErr(d.xf), e1 = rigErr(d.xh);
   const top = [...A.keys()].filter((p) => p !== qCup && A[p] > 0.55 && p % 3 === 0).slice(0, 90);
   st.setAff(A);
   const qTab = nearest(d, (q) => d.cls[q] === 0 && d.x0[q * 3 + 2] < d.zt + 0.02 && d.px[q * 2] < 420 && d.px[q * 2 + 1] > 380);
@@ -127,7 +130,7 @@ export async function story() {
       st.matrices(); const M = st.VP, W2 = cv.clientWidth, H2 = cv.clientHeight; let bd = 30 * 30;
       for (let q = 0; q < d.N; q++) { if (d.cls[q] === 0 && step < 1) continue; const x = d.x0[q * 3], y = d.x0[q * 3 + 1], zz = d.x0[q * 3 + 2], w = M[3] * x + M[7] * y + M[11] * zz + M[15]; if (w <= 0) continue; const px = ((M[0] * x + M[4] * y + M[8] * zz + M[12]) / w * 0.5 + 0.5) * W2 - hx, py = (0.5 - (M[1] * x + M[5] * y + M[9] * zz + M[13]) / w * 0.5) * H2 - hy, e = px * px + py * py; if (e < bd) { bd = e; hq = q; } }
     }
-    if (hq >= 0) { const X = s.refine > 0.5 ? d.xh : d.xf; for (let k = 0; k < d.K - 1; k++) st.seg(pos(X, hq, k, d.K), pos(X, hq, k + 1, d.K), [1, 1, 1, 1], [1, 1, 1, 1], 3 * st.h / 900); s.sel = hq; const p0 = pos(X, hq, 0, d.K), mvd = V.len(V.sub(pos(X, hq, d.K - 1, d.K), p0)) * 100, q2 = st.project(p0); ask.hidden = false; ask.firstElementChild.textContent = mvd < 2 ? 'I will stay' : `I will move ${mvd.toFixed(0)} cm`; ask.style.transform = `translate(${(q2[0] * cv.clientWidth + 20).toFixed(0)}px,${(q2[1] * cv.clientHeight - 62).toFixed(0)}px)`; } else ask.hidden = true;
+    if (hq >= 0) { const X = s.refine > 0.5 ? d.xh : d.xf; for (let k = 0; k < d.K - 1; k++) st.seg(pos(X, hq, k, d.K), pos(X, hq, k + 1, d.K), [1, 1, 1, 1], [1, 1, 1, 1], 3 * st.h / 900); s.sel = hq; const p0 = pos(X, hq, 0, d.K), mvd = V.len(V.sub(pos(X, hq, d.K - 1, d.K), p0)) * 100, q2 = st.project(p0); ask.hidden = false; ask.firstElementChild.textContent = mvd < 2 ? 'I will stay' : `I will move ${mvd.toFixed(0)} cm by the stage end`; ask.style.transform = `translate(${(q2[0] * cv.clientWidth + 20).toFixed(0)}px,${(q2[1] * cv.clientHeight - 62).toFixed(0)}px)`; } else ask.hidden = true;
     const want = step > 5.35 && step < 6.75 ? 1 : 0; if (want !== ampState) { ampState = want; } let chg = false; const tgt = want ? ampG : amp; for (let i = 0; i < ampT.length; i++) { const e = tgt[i] - ampT[i]; if (Math.abs(e) > 0.004) { ampT[i] += e * 0.12; chg = true; } } if (chg) st.setAmp(ampT);
     st.draw(t);
     // overlays
@@ -138,7 +141,7 @@ export async function story() {
     const lg = step > 2.55 && step < 3.6 ? 'time' : step > 4.5 && step < 5.5 ? 'aff' : step > 5.6 && step < 7.1 ? 'time' : '';
     legend.hidden = !lg; if (lg) { legend.className = 'legend ' + lg; la.textContent = lg === 'aff' ? 'apart' : 'now'; lb.textContent = lg === 'aff' ? 'together' : 'stage end'; lbar.className = lg; }
     const showHud = step > 5.65 && step < 6.6, hudHome = cap6 || pin; if (cap6 && hud.parentElement !== hudHome) hudHome.append(hud); hud.hidden = !showHud; if (showHud) { document.getElementById('hud-raw').textContent = e0.toFixed(1); document.getElementById('hud-ref').textContent = (e0 + (e1 - e0) * s.refine).toFixed(1); }
-    prov.textContent = step > 7.1 ? 'Recorded photo of that moment, from the demonstration.' : 'Real Franka FR3, held-out demonstration. All points and tracks come from the model.';
+    prov.textContent = step > 7.1 ? 'Recorded photo at the stage end, from the demonstration.' : 'Real Franka FR3, held-out demonstration. All points and tracks come from the model.';
     const put = (el, p, o) => { const q = st.project(p); if (q[0] < 0.03 || q[0] > 0.97 || q[1] < 0.06 || q[1] > 0.96) o = 0; el.style.opacity = o; if (o > 0.01) el.style.transform = `translate(${(q[0] * cv.clientWidth).toFixed(1)}px,${(q[1] * cv.clientHeight).toFixed(1)}px)`; };
     put(tCup, pc, bm);
     if (bm > 0.01 && grp.length) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < grp.length; i += 2) { const q = st.project(pos(d.xh, grp[i], 0, d.K)); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); } const W = cv.clientWidth, H = cv.clientHeight, m = 16; cupRing.style.opacity = bm; cupRing.style.width = `${((x1 - x0) * W + 2 * m).toFixed(1)}px`; cupRing.style.height = `${((y1 - y0) * H + 2 * m).toFixed(1)}px`; cupRing.style.transform = `translate(${(x0 * W - m).toFixed(1)}px,${(y0 * H - m).toFixed(1)}px)`; } else cupRing.style.opacity = 0;
