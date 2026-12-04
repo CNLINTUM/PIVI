@@ -15,8 +15,9 @@ export async function story() {
   st.gridC = [d.pivot[0], d.pivot[1], d.zt - 0.004]; st.gridR = 1.1;
   // selected point on the cup (object class), its affinity and its group
   const qCup = d.obj, A = affinity(d, qCup), grp = []; for (let p = 0; p < d.N; p++) if (A[p] > 0.5 && d.cls[p] === 2) grp.push(p);
-  // cup rigidity error as in the paper: mean |distance change| of two cup points from now to each later keyframe (mm)
-  const cupAll = []; for (let p = 0; p < d.N; p++) if (d.cls[p] === 2) cupAll.push(p);
+  // rigidity error as in the paper (Figure 7): mean |distance change| of two points from now to each later keyframe (mm), over the
+  // 5 x 4 patch of query points in the middle of the cup front (photo x 475-495, y 312-327 px; every point on the cup, its position now within 1 cm of the depth camera)
+  const cupAll = [2403, 2404, 2405, 2406, 2407, 2435, 2436, 2437, 2438, 2439, 2465, 2466, 2467, 2468, 2469, 2494, 2495, 2496, 2497, 2498];
   const rigErr = (X) => { let sum = 0, cnt = 0; for (const i of cupAll) for (const j of cupAll) { if (i === j) continue; const d0 = V.len(V.sub(pos(X, i, 0, d.K), pos(X, j, 0, d.K))); for (let k = 1; k < d.K; k++) { sum += Math.abs(V.len(V.sub(pos(X, i, k, d.K), pos(X, j, k, d.K))) - d0); cnt++; } } return cnt ? sum / cnt * 1000 : 0; };
   const e0 = rigErr(d.xf), e1 = rigErr(d.xh);
   const top = [...A.keys()].filter((p) => p !== qCup && A[p] > 0.55 && p % 3 === 0).slice(0, 90);
