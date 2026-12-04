@@ -50,11 +50,16 @@ export async function story() {
   addEventListener('pointermove', (e) => { if (drag.on) { drag.taz -= (e.clientX - drag.x) * 0.006; drag.tel = clamp(drag.tel + (e.clientY - drag.y) * 0.004, -0.35, 0.7); drag.x = e.clientX; drag.y = e.clientY; e.preventDefault(); } const r = pin.getBoundingClientRect(); hx = e.clientX - r.left; hy = e.clientY - r.top; if (e.pointerType !== 'mouse' || e.target.closest?.('a,button,.cap,.hero-in,.nav')) hx = -1; });
   addEventListener('scroll', () => { drag.taz *= 0.9; drag.tel *= 0.9; }, { passive: true });
   const cap6 = steps.find((x) => x.dataset.step === '6')?.querySelector('.cap');
+  // step 4 holds the camera photo: keep its caption pinned until just past the middle of the step, where the affinity view peaks
+  const cap4 = steps.find((x) => x.dataset.step === '4')?.querySelector('.cap');
+  const fit4 = () => { if (!cap4) return; if (innerWidth <= 820) { cap4.style.marginBottom = ''; return; } const H = cap4.offsetHeight; cap4.style.marginBottom = innerHeight <= 860 ? `calc(100svh - ${H + 144}px)` : `calc(50svh - ${H + 60}px)`; };
+  fit4(); addEventListener('resize', fit4); cap4?.querySelector('img')?.addEventListener('load', fit4);
   const legend = document.getElementById('story-legend'), hud = document.getElementById('story-hud'), prov = document.getElementById('story-prov'), poster = document.getElementById('story-poster');
   const la = document.getElementById('legend-a'), lb = document.getElementById('legend-b'), lbar = document.getElementById('legend-bar');
   const labels = document.getElementById('story-labels');
   const tag = (t, c) => { const e = document.createElement('span'); e.className = 'lab ' + c; e.textContent = t; labels.append(e); return e; };
   const tCup = tag('cup', 'l-hot'), tGrip = tag('gripper', 'l-hot'), tTab = tag('table', 'l-cold');
+  const cupRing = document.createElement('div'); cupRing.className = 'cup-ring'; labels.append(cupRing); // dashed outline around the grasped cup's points, same colour as in the photo
   const qGrip = nearest(d, (q) => d.cls[q] === 1 && Math.abs(d.px[q * 2] - d.px[qCup * 2]) < 60 && d.px[q * 2 + 1] < d.px[qCup * 2 + 1] && d.px[q * 2 + 1] > d.px[qCup * 2 + 1] - 95);
   const t0 = performance.now() / 1000;
   // the method figure beside the story: the parts that act in the current step leave the figure and point at what they compute
@@ -132,9 +137,11 @@ export async function story() {
     bsv.style.opacity = bo; if (bo > 0.01) { const R0 = pin.getBoundingClientRect(), P0 = part[PLN[n][0]].part.getBoundingClientRect(), x0 = P0.left - R0.left, y0 = P0.top + P0.height / 2 - R0.top, X = s.refine > 0.5 ? d.xh : d.xf, kk = n === 7 ? d.K - 1 : 0; bl.forEach(([l, c], i) => { const q = PT[n][i], u = q === undefined ? null : st.project(pos(X, q, kk, d.K)), ok = u && u[0] > 0.02 && u[0] * cv.clientWidth < x0 - 10 && u[1] > 0.08 && u[1] < 0.97; l.style.opacity = c.style.opacity = ok ? 1 : 0; if (!ok) return; const x = u[0] * cv.clientWidth, y = u[1] * cv.clientHeight; l.setAttribute('x1', x0); l.setAttribute('y1', y0); l.setAttribute('x2', x); l.setAttribute('y2', y); c.setAttribute('cx', x); c.setAttribute('cy', y); }); }
     const lg = step > 2.55 && step < 3.6 ? 'time' : step > 4.5 && step < 5.5 ? 'aff' : step > 5.6 && step < 7.1 ? 'time' : '';
     legend.hidden = !lg; if (lg) { legend.className = 'legend ' + lg; la.textContent = lg === 'aff' ? 'apart' : 'now'; lb.textContent = lg === 'aff' ? 'together' : 'stage end'; lbar.className = lg; }
-    const showHud = step > 5.65 && step < 6.6, hudHome = narrow ? cap6 : pin; if (cap6 && hud.parentElement !== hudHome) hudHome.append(hud); hud.hidden = !showHud; if (showHud) { document.getElementById('hud-raw').textContent = e0.toFixed(1); document.getElementById('hud-ref').textContent = (e0 + (e1 - e0) * s.refine).toFixed(1); }
+    const showHud = step > 5.65 && step < 6.6, hudHome = cap6 || pin; if (cap6 && hud.parentElement !== hudHome) hudHome.append(hud); hud.hidden = !showHud; if (showHud) { document.getElementById('hud-raw').textContent = e0.toFixed(1); document.getElementById('hud-ref').textContent = (e0 + (e1 - e0) * s.refine).toFixed(1); }
     prov.textContent = step > 7.1 ? 'Recorded photo of that moment, from the demonstration.' : 'Real Franka FR3, held-out demonstration. All points and tracks come from the model.';
     const put = (el, p, o) => { const q = st.project(p); if (q[0] < 0.03 || q[0] > 0.97 || q[1] < 0.06 || q[1] > 0.96) o = 0; el.style.opacity = o; if (o > 0.01) el.style.transform = `translate(${(q[0] * cv.clientWidth).toFixed(1)}px,${(q[1] * cv.clientHeight).toFixed(1)}px)`; };
-    put(tCup, pc, bm); if (qGrip >= 0) put(tGrip, pos(d.xh, qGrip, 0, d.K), bm); if (qTab >= 0) put(tTab, pos(d.xh, qTab, 0, d.K), bm);
+    put(tCup, pc, bm);
+    if (bm > 0.01 && grp.length) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < grp.length; i += 2) { const q = st.project(pos(d.xh, grp[i], 0, d.K)); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); } const W = cv.clientWidth, H = cv.clientHeight, m = 16; cupRing.style.opacity = bm; cupRing.style.width = `${((x1 - x0) * W + 2 * m).toFixed(1)}px`; cupRing.style.height = `${((y1 - y0) * H + 2 * m).toFixed(1)}px`; cupRing.style.transform = `translate(${(x0 * W - m).toFixed(1)}px,${(y0 * H - m).toFixed(1)}px)`; } else cupRing.style.opacity = 0;
+    if (qGrip >= 0) put(tGrip, pos(d.xh, qGrip, 0, d.K), bm); if (qTab >= 0) put(tTab, pos(d.xh, qTab, 0, d.K), bm);
   });
 }
