@@ -1,6 +1,6 @@
 import { story } from './story.js?v=17';
 import { onVisible } from './scene.js';
-import { real, results } from './results.js?v=5';
+import { real, results } from './results.js?v=7';
 import { queries } from './queries.js?v=4';
 const fail = (id, e) => { console.warn(id, e); document.getElementById(id)?.classList.add('failed'); };
 const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();

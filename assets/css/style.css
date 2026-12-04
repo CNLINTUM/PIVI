@@ -299,3 +299,6 @@ input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:rgba
 /* story: on a phone the step-6 numbers sit inside the caption card; the provenance line gets a backing so markers never sit on bare text */
 .cap .hud{position:static;inset:auto;background:none;backdrop-filter:none;padding:0;margin-top:2px;text-align:left;border-radius:0}
 .provenance{background:rgba(10,10,14,.6);padding:6px 10px;border-radius:8px}
+/* RoboDojo board: five tabs stay on one line */
+.board[data-board="RoboDojo"] .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.board[data-board="RoboDojo"] .seg span{white-space:nowrap;padding-inline:clamp(6px,.55vw,10px)}
+@media (max-width:420px){.board[data-board="RoboDojo"] .seg span{font-size:15px}}

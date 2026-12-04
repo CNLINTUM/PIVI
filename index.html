@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=20">
+<link rel="stylesheet" href="assets/css/style.css?v=21">
 <link rel="modulepreload" href="assets/js/stage.js">
 </head>
 <body>
@@ -156,7 +156,7 @@
   <div class="wrap wide">
     <div class="sc-head"><h2 id="sc-h">A small model against giants</h2><p>Success in simulation (%). Small number: model size in billions of parameters.</p></div>
     <div class="boards" id="boards"></div>
-    <p class="note">Published results; inputs and training differ. † trained with 1000 demonstrations instead of 100. RoboDojo: PIVI learns from 100 demonstrations of the task, π₀ and π<sub>0.5</sub> from 3,500 of all tasks. Shown: two of the four tasks we tested. On the other two PIVI solves none, so it averages 15.3&nbsp;% over all four (π<sub>0.5</sub>: 16.7&nbsp;%).</p>
+    <p class="note">Published results; inputs and training differ. † trained with 1000 demonstrations instead of 100. RoboDojo: one PIVI policy per task, trained on the 100 demonstrations of that task (π₀ and π<sub>0.5</sub>: 3,500 of all tasks), mean over the three official evaluation seeds.</p>
   </div>
 </section>
 
@@ -199,6 +199,6 @@
 
 <footer class="foot"><div class="wrap"><p>The 3D renderer and all charts were written for this page, without libraries.</p></div></footer>
 <div class="tip" id="tip" role="status" hidden></div>
-<script type="module" src="assets/js/main.js?v=20"></script>
+<script type="module" src="assets/js/main.js?v=22"></script>
 </body>
 </html>
