@@ -8,13 +8,13 @@
 <meta name="theme-color" content="#16171d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PIVI: Coherent 3D Scene Forecasting for Robotic Manipulation">
-<meta property="og:description" content="Point at any pixel and see its metric 3D future. Rigid Motion Coupling runs live in your browser.">
+<meta property="og:description" content="Point at any pixel and see its metric 3D future, and watch Rigid Motion Coupling keep objects in one piece.">
 <meta property="og:url" content="https://cnlintum.github.io/PIVI/">
 <meta property="og:image" content="https://cnlintum.github.io/PIVI/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=16">
+<link rel="stylesheet" href="assets/css/style.css?v=17">
 <link rel="modulepreload" href="assets/js/stage.js">
 </head>
 <body>
@@ -22,7 +22,7 @@
 
 <header class="nav" id="nav">
   <a class="nav-name" href="#top">PIVI</a>
-  <nav aria-label="Sections"><a href="#ask">1 Ask</a><a href="#together">2 Move as one</a><a href="#act">3 Act</a><a href="#video">Video</a><a href="#cite">Cite</a></nav>
+  <nav aria-label="Sections"><a href="#ask">1 Ask</a><a href="#act">2 Act</a><a href="#video">Video</a><a href="#cite">Cite</a></nav>
 </header>
 
 <main id="top">
@@ -78,7 +78,7 @@
   <div class="wrap wide">
     <h2 class="facts-h">Three ideas. Three gains.</h2>
     <a class="fact f1" href="#ask"><b><i>nearly</i>20<small>×</small><em>faster</em></b><div><h3>Answer in one pass</h3><p>RoboFlow4D needs 20 diffusion steps, PIVI one pass: 26 ms instead of 509 ms, and for more points. Fast enough to look again after every move.</p></div></a>
-    <a class="fact f2 r" href="#together"><b><i>almost</i>2<small>×</small><em>less bending</em></b><div><h3>Let things move as one</h3><p>Without RMC, objects in the forecast bend almost twice as much. And nobody has to label them.</p></div></a>
+    <div class="fact f2 r"><b><i>almost</i>2<small>×</small><em>less bending</em></b><div><h3>Let things move as one</h3><p>Without RMC, objects in the forecast bend almost twice as much. And nobody has to label them.</p></div></div>
     <a class="fact f3" href="#act"><b>96<small>%</small><em>success</em></b><div><h3>Act on the forecast</h3><p>Success on LIBERO with only 0.39 B parameters, above π₀ (94 %, 3.3 B) and UniVLA (95 %, 7 B). On a real arm: 20 of 40 trials instead of 9.</p></div></a>
   </div>
 </section>
@@ -112,13 +112,17 @@
 <!-- photo, edge to edge -->
 <section class="reality" id="reality" aria-labelledby="rea-h">
   <div class="wipe" id="wipe-box">
+    <div class="wipe-view">
     <canvas id="wipe-cv" aria-hidden="true"></canvas>
     <div class="wipe-knob" id="wipe-knob" aria-hidden="true"><i></i></div>
     <input class="wipe-r" type="range" id="wipe-r" min="2" max="98" value="50" aria-label="Wipe between the forecast and the recorded future">
     <h2 id="rea-h">Forecast<span>Reality</span></h2>
+    </div>
+    <div class="wipe-bar">
     <p class="wipe-cap"><em id="wipe-lang"></em><br>Yellow dots: where PIVI said the points would be. Behind them: the recorded demonstration, <b id="wipe-t"></b>.</p>
     <div class="wipe-num"><p class="warn" id="wipe-warn" hidden>Model error: the real drawer stays closed</p><p><b>4.4 cm</b>gripper error at the end of a stage, average of the four tasks</p><p><b>14.7 cm</b>if we forecast that nothing moves</p></div>
     <div class="wipe-tabs" role="tablist" aria-label="Scene" id="wipe-tabs"></div>
+    </div>
   </div>
 </section>
 
@@ -131,45 +135,7 @@
   </div>
 </section>
 
-<!-- race band -->
-<section class="racebox" id="c-race" aria-labelledby="race-h"><div class="wrap wide"><h2 id="race-h">While RoboFlow4D thinks once, PIVI looks 19 times</h2><div class="plot"></div></div></section>
-
-<section class="chapter c2" id="together"><div class="wrap wide"><p>2</p><h2>Move as one</h2><span>A cup is not a cloud of points. A forecast that forgets this is useless to a hand.</span></div></section>
-
-<!-- repair lab -->
-<section class="sec lab-sec" id="repair" aria-labelledby="rep-h">
-  <div class="wrap wide">
-    <div class="sec-head"><h2 id="rep-h">Break it. RMC keeps it together.</h2></div>
-    <div class="rep">
-      <div class="rep-p bad" id="rep-a"><canvas></canvas><span class="lab rep-lab">cup</span><p class="rep-t">before RMC</p><p class="rep-v"><b id="rep-va">…</b><span>mm of bending</span></p></div>
-      <div class="rep-p good" id="rep-b"><canvas></canvas><span class="lab rep-lab">cup</span><p class="rep-t">after RMC</p><p class="rep-v"><b id="rep-vb">…</b><span>mm of bending</span></p></div>
-    </div>
-    <div class="rep-ui">
-      <button type="button" class="big-btn" id="rep-shake">Shake every point by 5 cm</button>
-      <label class="rng"><span>RMC strength <output id="rep-go">0.75, learned</output></span><input type="range" id="rep-g" min="0" max="1" step="0.01" value="0.75"></label>
-    </div>
-    <p class="rep-def">Bending: how much the distances between the cup’s points change by the end of the stage. The 5 cm are exaggerated to make it visible. <span id="live-where">Computed live on your graphics card.</span></p>
-    <div class="rep-succ"><p>What 5 cm errors do to success</p><span><b>42.3 %</b>no error</span><span><b>43.3 %</b>all points off together</span><span class="low"><b>29.0 %</b>each point off on its own</span><em>StackCube, 300 episodes each. RMC is not applied after the error.</em></div>
-  </div>
-</section>
-
-<!-- plum: coherence -->
-<section class="sec plum" id="coherence" aria-labelledby="coh-h">
-  <div class="wrap wide">
-    <div class="sec-head"><h2 id="coh-h">Robots follow the motion, not the point</h2><p>Move all points 5 cm together: success stays at 43 %. Shake every point apart by the same 5 cm: it drops to 29 %.</p></div>
-    <div class="coh">
-      <div class="gl-pane" id="coh-pane" tabindex="0" aria-label="Goal flow on StackCube with added error. Drag to rotate."><canvas id="coh-gl"></canvas><p class="pane-tag">StackCube goal flow</p><p class="coh-big"><b id="coh-v">29.0</b><span>% success</span></p></div>
-      <div class="coh-side">
-        <fieldset class="seg vert"><legend>The error is</legend><label><input type="radio" name="coh" value="iid" checked><span>random for every point</span></label><label><input type="radio" name="coh" value="shared"><span>one shift for all points</span></label><label><input type="radio" name="coh" value="point"><span>one fixed shift per point</span></label><label><input type="radio" name="coh" value="key"><span>one shift per moment</span></label></fieldset>
-        <label class="rng"><span>Size <output id="coh-o">5 cm</output></span><input type="range" id="coh-s" min="0" max="6" step="1" value="5"></label>
-        <figure class="chart mini" id="c-coh"><figcaption><b>Measured success (%)</b></figcaption><div class="plot"></div></figure>
-      </div>
-    </div>
-    <p class="note">DP w/ PIVI on StackCube, 300 paired episodes per dot. A dash means: not tested at this size.</p>
-  </div>
-</section>
-
-<section class="chapter c3" id="act"><div class="wrap wide"><p>3</p><h2>Act</h2><span>A forecast earns its place when the robot succeeds with it.</span></div></section>
+<section class="chapter c2" id="act"><div class="wrap wide"><p>2</p><h2>Act</h2><span>A forecast earns its place when the robot succeeds with it.</span></div></section>
 
 <!-- theatre -->
 <section class="sec dark black" id="loop" aria-labelledby="loop-h">
@@ -232,8 +198,8 @@
 </section>
 </main>
 
-<footer class="foot"><div class="wrap"><p>The 3D renderer, the RMC shader and all charts were written for this page, without libraries.</p></div></footer>
+<footer class="foot"><div class="wrap"><p>The 3D renderer and all charts were written for this page, without libraries.</p></div></footer>
 <div class="tip" id="tip" role="status" hidden></div>
-<script type="module" src="assets/js/main.js?v=16"></script>
+<script type="module" src="assets/js/main.js?v=17"></script>
 </body>
 </html>

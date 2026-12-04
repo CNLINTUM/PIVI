@@ -270,3 +270,13 @@ input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:rgba
 @media (max-width:820px){.wipe-num{left:20px;right:20px;top:128px;bottom:auto;justify-items:start;text-align:left}.wipe-num b{display:inline;margin-right:.35em;font-size:1.4em}.fact>b em{font-size:24px}}
 .wipe-num{background:rgba(10,10,14,.62);backdrop-filter:blur(8px);padding:14px 20px;border-radius:14px}.wipe-num .warn{max-width:none;margin:0 -8px 2px 0}
 @media (max-width:820px){.wipe-num{padding:10px 14px}.wipe-num .warn{margin:0}}
+/* forecast/reality: the numbers sit in a bar below the photo, so they never cover it */
+.wipe{display:flex;flex-direction:column}.wipe-view{position:relative;flex:1;min-height:0;overflow:hidden}
+.wipe-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 40px;align-items:end;background:#000;padding-block:16px 18px;padding-left:max(16px,env(safe-area-inset-left,0px),4vw);padding-right:max(16px,env(safe-area-inset-right,0px),4vw)}
+.wipe-bar .wipe-cap,.wipe-bar .wipe-num,.wipe-bar .wipe-tabs{position:static;inset:auto;margin:0}
+.wipe-bar .wipe-cap{max-width:40em;text-shadow:none}
+.wipe-bar .wipe-num{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start;gap:4px 36px;background:none;backdrop-filter:none;padding:0;text-shadow:none}
+.wipe-bar .wipe-num .warn{flex-basis:100%;margin:0}
+.wipe-bar .wipe-tabs{grid-column:1/-1;padding:2px 0 0}
+.wipe:has(.wipe-r:focus-visible) .wipe-cap{outline:3px solid var(--amber)}
+@media (max-width:820px){.wipe-bar{grid-template-columns:minmax(0,1fr);gap:10px}.wipe-bar .wipe-num{justify-content:flex-start;text-align:left;gap:4px 24px}}

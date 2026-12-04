@@ -29,15 +29,6 @@ function pareto() {
 const star = (x, y, r) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.42 : r; return `${i ? 'L' : 'M'}${(x + q * Math.cos(a)).toFixed(1)} ${(y + q * Math.sin(a)).toFixed(1)}`; }).join('') + 'Z';
 const legend = (l) => `<ul class="key">${l.map(([c, n]) => `<li class="${c}"><i></i>${n}</li>`).join('')}</ul>`;
 
-function race() {
-  const el = $('#c-race .plot'), N = Math.floor(509 / 25.6);
-  el.innerHTML = `<div class="race"><div class="rl"><p><b>PIVI</b><span id="r-us-v">0</span></p><div class="cells">${Array.from({ length: N }, () => '<i></i>').join('')}</div></div><div class="rl"><p><b>RoboFlow4D</b><span id="r-rf-v">0</span></p><div class="tr"><i class="fill" id="r-rf"></i></div></div><div class="race-ui"><button type="button" class="mini" id="r-go">True speed</button><button type="button" class="mini" id="r-slow">8× slower</button></div><p class="race-n">PIVI: 26 ms for 366 points. RoboFlow4D: 509 ms for 100 points. Same RTX 5090.</p></div>`;
-  const cells = [...el.querySelectorAll('.cells i')], rf = $('#r-rf'), rv = $('#r-rf-v'), uv = $('#r-us-v'); let raf = 0;
-  const run = (k) => { cancelAnimationFrame(raf); const t0 = performance.now(); const tick = (t) => { const ms = Math.min(509, Math.max(0, (t - t0) / k)), n = Math.min(N, Math.floor(ms / 25.6)); rf.style.transform = `scaleX(${ms / 509})`; cells.forEach((c, i) => c.classList.toggle('on', i < n)); rv.textContent = ms >= 509 ? 1 : 0; uv.textContent = n; if (ms < 509) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); };
-  $('#r-go').onclick = () => run(1); $('#r-slow').onclick = () => run(8);
-  new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { io.disconnect(); run(matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.001 : 8); } }), { threshold: 0.5 }).observe(el);
-}
-
 function tables() {
   const t = (cap, head, rows) => `<div class="tb"><table><caption>${cap}</caption><thead><tr>${head.map((h, i) => `<th${i ? ' class="n"' : ''} scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr class="${/PIVI/.test(r[0]) ? 'us' : ''}">${r.map((c, i) => (i ? `<td class="n">${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('#tbls').innerHTML = t('LIBERO success (%)', ['Method', 'Spatial', 'Object', 'Goal', 'Long', 'Average', 'Params (B)'], [
@@ -76,5 +67,5 @@ export function real() {
 }
 
 export function results() {
-  pareto(); race(); score(); tables(); let w = innerWidth, h = innerHeight; addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 60 || (innerWidth > 1000 && Math.abs(innerHeight - h) > 40)) { w = innerWidth; h = innerHeight; pareto(); } });
+  pareto(); score(); tables(); let w = innerWidth, h = innerHeight; addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 60 || (innerWidth > 1000 && Math.abs(innerHeight - h) > 40)) { w = innerWidth; h = innerHeight; pareto(); } });
 }
