@@ -49,6 +49,7 @@ export async function story() {
   addEventListener('pointerup', () => { drag.on = false; pin.classList.remove('grabbing'); });
   addEventListener('pointermove', (e) => { if (drag.on) { drag.taz -= (e.clientX - drag.x) * 0.006; drag.tel = clamp(drag.tel + (e.clientY - drag.y) * 0.004, -0.35, 0.7); drag.x = e.clientX; drag.y = e.clientY; e.preventDefault(); } const r = pin.getBoundingClientRect(); hx = e.clientX - r.left; hy = e.clientY - r.top; if (e.pointerType !== 'mouse' || e.target.closest?.('a,button,.cap,.hero-in,.nav')) hx = -1; });
   addEventListener('scroll', () => { drag.taz *= 0.9; drag.tel *= 0.9; }, { passive: true });
+  const cap6 = steps.find((x) => x.dataset.step === '6')?.querySelector('.cap');
   const legend = document.getElementById('story-legend'), hud = document.getElementById('story-hud'), prov = document.getElementById('story-prov'), poster = document.getElementById('story-poster');
   const la = document.getElementById('legend-a'), lb = document.getElementById('legend-b'), lbar = document.getElementById('legend-bar');
   const labels = document.getElementById('story-labels');
@@ -66,7 +67,7 @@ export async function story() {
   const PT = { 1: some(samples, 6), 2: some(samples, 6), 3: some(samples.filter((q) => d.cls[q] > 0), 6), 4: [qCup, ...some(cls(1), 3), ...stat.slice(0, 2)], 5: [qCup, ...some(top, 5)], 6: some(grp, 6), 7: some(cls(1).concat(grp), 6) };
   const plStep = (n) => {
     const o = PLN[n]; plEl.classList.toggle('on', !!o); if (!o) return; const W = map.clientWidth, H = map.clientHeight; if (!W) return;
-    const u = parseFloat(getComputedStyle(plEl).width) / 29, z = u * (o.length > 3 ? (n === 7 ? 0.039 : 0.046) : 0.052), gap = u * 0.9, room = cv.clientHeight - (plEl.offsetTop + H) - u * 3;
+    const u = parseFloat(getComputedStyle(plEl).width) / 29, gap = u * 0.9, room = cv.clientHeight - (plEl.offsetTop + H) - u * 3, sumH = o.reduce((a, k) => a + PB[k][3] - PB[k][1], 0), maxW = o.reduce((a, k) => Math.max(a, PB[k][2] - PB[k][0]), 0), z = Math.min(u * (o.length > 3 ? (n === 7 ? 0.039 : 0.046) : 0.052), (room - gap * (o.length + 0.5)) / sumH, W / maxW);
     for (const [k, e] of Object.entries(part)) { const on = o.includes(k); e.part.classList.toggle('lit', on); e.hole.classList.toggle('lit', on); if (!on) e.part.style.transform = ''; }
     let x = W, y = H + gap * 1.5, wide = 0; // columns under the figure, filled from the right
     o.forEach((k) => { const [x0, y0, x1, y1] = PB[k], w = (x1 - x0) * z, h = (y1 - y0) * z; if (y + h > H + room && y > H + gap * 1.6) { x -= wide + gap; y = H + gap * 1.5; wide = 0; } const px = x0 / FW * W, py = y0 / FH * H; part[k].part.style.transform = `translate(${(x - w - px).toFixed(1)}px,${(y - py).toFixed(1)}px) scale(${(w / ((x1 - x0) / FW * W)).toFixed(3)})`; y += h + gap; wide = Math.max(wide, w); });
@@ -131,7 +132,7 @@ export async function story() {
     bsv.style.opacity = bo; if (bo > 0.01) { const R0 = pin.getBoundingClientRect(), P0 = part[PLN[n][0]].part.getBoundingClientRect(), x0 = P0.left - R0.left, y0 = P0.top + P0.height / 2 - R0.top, X = s.refine > 0.5 ? d.xh : d.xf, kk = n === 7 ? d.K - 1 : 0; bl.forEach(([l, c], i) => { const q = PT[n][i], u = q === undefined ? null : st.project(pos(X, q, kk, d.K)), ok = u && u[0] > 0.02 && u[0] * cv.clientWidth < x0 - 10 && u[1] > 0.08 && u[1] < 0.97; l.style.opacity = c.style.opacity = ok ? 1 : 0; if (!ok) return; const x = u[0] * cv.clientWidth, y = u[1] * cv.clientHeight; l.setAttribute('x1', x0); l.setAttribute('y1', y0); l.setAttribute('x2', x); l.setAttribute('y2', y); c.setAttribute('cx', x); c.setAttribute('cy', y); }); }
     const lg = step > 2.55 && step < 3.6 ? 'time' : step > 4.5 && step < 5.5 ? 'aff' : step > 5.6 && step < 7.1 ? 'time' : '';
     legend.hidden = !lg; if (lg) { legend.className = 'legend ' + lg; la.textContent = lg === 'aff' ? 'apart' : 'now'; lb.textContent = lg === 'aff' ? 'together' : 'stage end'; lbar.className = lg; }
-    const showHud = step > 5.65 && step < 6.6; hud.hidden = !showHud; if (showHud) { document.getElementById('hud-raw').textContent = e0.toFixed(1); document.getElementById('hud-ref').textContent = (e0 + (e1 - e0) * s.refine).toFixed(1); }
+    const showHud = step > 5.65 && step < 6.6, hudHome = narrow ? cap6 : pin; if (cap6 && hud.parentElement !== hudHome) hudHome.append(hud); hud.hidden = !showHud; if (showHud) { document.getElementById('hud-raw').textContent = e0.toFixed(1); document.getElementById('hud-ref').textContent = (e0 + (e1 - e0) * s.refine).toFixed(1); }
     prov.textContent = step > 7.1 ? 'Recorded photo of that moment, from the demonstration.' : 'Real Franka FR3, held-out demonstration. All points and tracks come from the model.';
     const put = (el, p, o) => { const q = st.project(p); if (q[0] < 0.03 || q[0] > 0.97 || q[1] < 0.06 || q[1] > 0.96) o = 0; el.style.opacity = o; if (o > 0.01) el.style.transform = `translate(${(q[0] * cv.clientWidth).toFixed(1)}px,${(q[1] * cv.clientHeight).toFixed(1)}px)`; };
     put(tCup, pc, bm); if (qGrip >= 0) put(tGrip, pos(d.xh, qGrip, 0, d.K), bm); if (qTab >= 0) put(tTab, pos(d.xh, qTab, 0, d.K), bm);

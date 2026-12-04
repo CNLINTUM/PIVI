@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=17">
+<link rel="stylesheet" href="assets/css/style.css?v=20">
 <link rel="modulepreload" href="assets/js/stage.js">
 </head>
 <body>
@@ -47,11 +47,11 @@
         <p class="lede"><b>We introduce a 4D world model that predicts metric 3D motion at any point, with physical constraints.</b></p>
         <ul class="gains"><li><b>Fast</b>26 ms a forecast</li><li><b>Small</b>0.39 B parameters</li><li><b>Accurate</b>0.94 cm gripper error</li><li><b>Physical</b>rigid motion built in</li></ul>
         <p class="authors">
-          <span>Penglin Li<sup>1,*</sup></span><span>Weihang Li<sup>1,2,*</sup></span><span>Guangming Wang<sup>3,†</sup></span><span>Wanli Ma<sup>3</sup></span><span>Qizhen Ying<sup>4</sup></span><span>Yuan Feng<sup>1</sup></span><span>Brian Sheil<sup>3</sup></span><span>Benjamin Busam<sup>1,2</sup></span>
+          <span>Penglin Li<sup>1,*</sup></span><span>Weihang Li<sup>1,2,*</sup></span><span>Guangming Wang<sup>3,†</sup></span><span>Wanli Ma<sup>3,†</sup></span><span>Qizhen Ying<sup>4</sup></span><span>Yuan Feng<sup>1</sup></span><span>Brian Sheil<sup>3</sup></span><span>Benjamin Busam<sup>1,2</sup></span>
         </p>
         <p class="affils">
           <span><sup>1</sup><img src="assets/img/tum.svg" alt="" class="lg-tum">Technical University of Munich</span><span><sup>2</sup><img src="assets/img/mcml.png" alt="" class="lg-mcml">MCML</span><span><sup>3</sup><img src="assets/img/cambridge.png" alt="" class="lg-cam">University of Cambridge</span><span><sup>4</sup><img src="assets/img/oxford.png" alt="" class="lg-ox">University of Oxford</span>
-          <span class="marks"><sup>*</sup>Equal contribution</span><span class="marks"><sup>†</sup>Corresponding author</span>
+          <span class="marks"><sup>*</sup>Equal contribution</span><span class="marks"><sup>†</sup>Corresponding authors</span>
         </p>
         <div class="links">
           <span class="btn btn-off" role="note">arXiv <em>soon</em></span>
@@ -79,7 +79,7 @@
     <h2 class="facts-h">Three ideas. Three gains.</h2>
     <a class="fact f1" href="#ask"><b><i>nearly</i>20<small>×</small><em>faster</em></b><div><h3>Answer in one pass</h3><p>RoboFlow4D needs 20 diffusion steps, PIVI one pass: 26 ms instead of 509 ms, and for more points. Fast enough to look again after every move.</p></div></a>
     <div class="fact f2 r"><b><i>almost</i>2<small>×</small><em>less bending</em></b><div><h3>Let things move as one</h3><p>Without RMC, objects in the forecast bend almost twice as much. And nobody has to label them.</p></div></div>
-    <a class="fact f3" href="#act"><b>96<small>%</small><em>success</em></b><div><h3>Act on the forecast</h3><p>Success on LIBERO with only 0.39 B parameters, above π₀ (94 %, 3.3 B) and UniVLA (95 %, 7 B). On a real arm: 20 of 40 trials instead of 9.</p></div></a>
+    <a class="fact f3" href="#act"><b>96<small>%</small><em>success</em></b><div><h3>Act on the forecast</h3><p>Success on LIBERO with only 0.39 B parameters, above π₀ (94&nbsp;%, 3.3 B) and UniVLA (95&nbsp;%, 7 B). On a real arm: 20 of 40 trials instead of 9.</p></div></a>
   </div>
 </section>
 
@@ -112,16 +112,15 @@
 <!-- photo, edge to edge -->
 <section class="reality" id="reality" aria-labelledby="rea-h">
   <div class="wipe" id="wipe-box">
-    <div class="wipe-view">
-    <canvas id="wipe-cv" aria-hidden="true"></canvas>
-    <div class="wipe-knob" id="wipe-knob" aria-hidden="true"><i></i></div>
-    <input class="wipe-r" type="range" id="wipe-r" min="2" max="98" value="50" aria-label="Wipe between the forecast and the recorded future">
-    <h2 id="rea-h">Forecast<span>Reality</span></h2>
-    </div>
+    <div class="wipe-top"><h2 id="rea-h">Forecast<span>Reality</span></h2><div class="wipe-tabs" role="tablist" aria-label="Scene" id="wipe-tabs"></div></div>
+    <div class="wipe-view"><div class="wipe-photo">
+      <canvas id="wipe-cv" aria-hidden="true"></canvas>
+      <div class="wipe-knob" id="wipe-knob" style="left:50%" aria-hidden="true"><i></i></div>
+      <input class="wipe-r" type="range" id="wipe-r" min="2" max="98" value="50" aria-label="Wipe between the forecast and the recorded future">
+    </div></div>
     <div class="wipe-bar">
-    <p class="wipe-cap"><em id="wipe-lang"></em><br>Yellow dots: where PIVI said the points would be. Behind them: the recorded demonstration, <b id="wipe-t"></b>.</p>
-    <div class="wipe-num"><p class="warn" id="wipe-warn" hidden>Model error: the real drawer stays closed</p><p><b>4.4 cm</b>gripper error at the end of a stage, average of the four tasks</p><p><b>14.7 cm</b>if we forecast that nothing moves</p></div>
-    <div class="wipe-tabs" role="tablist" aria-label="Scene" id="wipe-tabs"></div>
+      <div class="wipe-txt"><p class="warn" id="wipe-warn" hidden>Model error: the real drawer stays closed</p><p class="wipe-cap"><em id="wipe-lang">put the cup in the bottom drawer of the cabinet and close it</em><br>Yellow dots: where PIVI said the points would be. Behind them: the recorded demonstration, <b id="wipe-t">3.9 s later</b>.</p></div>
+      <div class="wipe-num"><p><b>4.4 cm</b>gripper error at the end of a stage, average of the four tasks</p><p><b>14.7 cm</b>if we forecast that nothing moves</p></div>
     </div>
   </div>
 </section>
@@ -157,7 +156,7 @@
   <div class="wrap wide">
     <div class="sc-head"><h2 id="sc-h">A small model against giants</h2><p>Success in simulation (%). Small number: model size in billions of parameters.</p></div>
     <div class="boards" id="boards"></div>
-    <p class="note">Published results; inputs and training differ. † trained with 1000 demonstrations instead of 100. RoboDojo: PIVI learns from 100 demonstrations of the task, π₀ and π<sub>0.5</sub> from 3,500 of all tasks. Shown: two of the four tasks we tested. On the other two PIVI solves none, so it averages 15.3 % over all four (π<sub>0.5</sub>: 16.7 %).</p>
+    <p class="note">Published results; inputs and training differ. † trained with 1000 demonstrations instead of 100. RoboDojo: PIVI learns from 100 demonstrations of the task, π₀ and π<sub>0.5</sub> from 3,500 of all tasks. Shown: two of the four tasks we tested. On the other two PIVI solves none, so it averages 15.3&nbsp;% over all four (π<sub>0.5</sub>: 16.7&nbsp;%).</p>
   </div>
 </section>
 
@@ -175,7 +174,7 @@
   <div class="wrap wide">
     <div class="sec-head"><h2 id="res-h">No smaller model does better</h2></div>
     <div class="res-grid">
-      <figure class="chart span2" id="c-pareto"><figcaption><b>96 % with 0.39 B parameters, above models up to 19 times larger</b><span>LIBERO average success (%). Selected published results; inputs and training differ.</span></figcaption><div class="plot"></div></figure>
+      <figure class="chart span2" id="c-pareto"><figcaption><b>96&nbsp;% with 0.39 B parameters, above models up to 19 times larger</b><span>LIBERO average success (%). Selected published results; inputs and training differ.</span></figcaption><div class="plot"></div></figure>
     </div>
     <details class="tables"><summary>Result tables</summary><div class="tbls" id="tbls"></div></details>
   </div>
@@ -200,6 +199,6 @@
 
 <footer class="foot"><div class="wrap"><p>The 3D renderer and all charts were written for this page, without libraries.</p></div></footer>
 <div class="tip" id="tip" role="status" hidden></div>
-<script type="module" src="assets/js/main.js?v=17"></script>
+<script type="module" src="assets/js/main.js?v=20"></script>
 </body>
 </html>

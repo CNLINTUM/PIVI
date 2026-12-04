@@ -270,13 +270,32 @@ input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:rgba
 @media (max-width:820px){.wipe-num{left:20px;right:20px;top:128px;bottom:auto;justify-items:start;text-align:left}.wipe-num b{display:inline;margin-right:.35em;font-size:1.4em}.fact>b em{font-size:24px}}
 .wipe-num{background:rgba(10,10,14,.62);backdrop-filter:blur(8px);padding:14px 20px;border-radius:14px}.wipe-num .warn{max-width:none;margin:0 -8px 2px 0}
 @media (max-width:820px){.wipe-num{padding:10px 14px}.wipe-num .warn{margin:0}}
-/* forecast/reality: the numbers sit in a bar below the photo, so they never cover it */
-.wipe{display:flex;flex-direction:column}.wipe-view{position:relative;flex:1;min-height:0;overflow:hidden}
-.wipe-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 40px;align-items:end;background:#000;padding-block:16px 18px;padding-left:max(16px,env(safe-area-inset-left,0px),4vw);padding-right:max(16px,env(safe-area-inset-right,0px),4vw)}
-.wipe-bar .wipe-cap,.wipe-bar .wipe-num,.wipe-bar .wipe-tabs{position:static;inset:auto;margin:0}
-.wipe-bar .wipe-cap{max-width:40em;text-shadow:none}
-.wipe-bar .wipe-num{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start;gap:4px 36px;background:none;backdrop-filter:none;padding:0;text-shadow:none}
-.wipe-bar .wipe-num .warn{flex-basis:100%;margin:0}
-.wipe-bar .wipe-tabs{grid-column:1/-1;padding:2px 0 0}
+/* forecast/reality: title band on top, the whole photo in the middle (nothing drawn over it), caption and numbers below */
+.wipe{display:flex;flex-direction:column;height:100svh;min-height:520px}
+.wipe-top{position:relative;display:flex;align-items:flex-end;gap:12px;background:#000;padding-top:calc(var(--nav,58px) + 6px);padding-bottom:12px;padding-left:max(16px,env(safe-area-inset-left,0px),4vw);padding-right:max(16px,env(safe-area-inset-right,0px),4vw)}
+.wipe-top h2{position:static;flex:1;display:flex;justify-content:space-between;font-size:clamp(34px,3.3vw,60px);line-height:1;text-shadow:none;pointer-events:none}
+.wipe-top .wipe-tabs{position:absolute;left:50%;right:auto;top:auto;bottom:10px;transform:translateX(-50%);padding:0;gap:8px}
+.wipe-top .wipe-tabs button{padding:8px 16px;font-size:17px;background:#1c1d24}
+.wipe-top .wipe-tabs [aria-selected=true]{background:#fff;color:#111}
+.wipe-view{position:relative;flex:1;min-height:0;container-type:size;display:grid;place-items:center;background:#000}
+.wipe-photo{position:relative;width:min(100cqw,calc(100cqh * 848 / 480));height:min(100cqh,calc(100cqw * 480 / 848));overflow:hidden}
+.wipe-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 40px;align-items:start;background:#000;padding-block:14px 16px;padding-left:max(16px,env(safe-area-inset-left,0px),4vw);padding-right:max(16px,env(safe-area-inset-right,0px),4vw)}
+.wipe-bar .wipe-cap,.wipe-bar .wipe-num{position:static;inset:auto;margin:0}
+.wipe-bar .wipe-cap{max-width:40em;text-shadow:none;font-size:clamp(17px,1.35vw,22px)}
+.wipe-bar .wipe-num{display:flex;flex-wrap:nowrap;justify-content:flex-end;align-items:flex-start;gap:4px 36px;background:none;backdrop-filter:none;padding:0;text-shadow:none}
+.wipe-txt{min-width:0}.wipe-txt .warn{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:8px;background:var(--yellow);color:#17160a;font-weight:600;text-shadow:none}
 .wipe:has(.wipe-r:focus-visible) .wipe-cap{outline:3px solid var(--amber)}
-@media (max-width:820px){.wipe-bar{grid-template-columns:minmax(0,1fr);gap:10px}.wipe-bar .wipe-num{justify-content:flex-start;text-align:left;gap:4px 24px}}
+@media (max-width:1240px){.wipe-top{flex-direction:column;align-items:stretch}.wipe-top .wipe-tabs{position:static;transform:none;overflow-x:auto;padding:2px 0}}
+@media (max-width:820px){.wipe{height:auto;min-height:0}.wipe-view{flex:none;container-type:normal}.wipe-photo{width:100%;height:auto;aspect-ratio:848/480}.wipe-top h2{font-size:34px}.wipe-bar{grid-template-columns:minmax(0,1fr);gap:10px}.wipe-bar .wipe-num{flex-wrap:wrap;justify-content:flex-start;text-align:left;gap:4px 24px}}
+/* query layouts: our default stands out even when another layout is shown */
+.q-opts .q-ours{position:relative;border:2px solid var(--yellow);margin-top:7px}.q-opts .q-ours[aria-pressed=true]{box-shadow:0 0 0 3px var(--yellow)}
+.q-def{position:absolute;top:-11px;right:12px;line-height:1.35;font-style:normal;font-size:14px;font-weight:700;letter-spacing:.02em;padding:1px 10px;border-radius:999px;background:var(--yellow);color:#17160a;white-space:nowrap}
+/* 3D view in "Every point has a future": the readout sits in the bottom-right corner on a dark backing, away from the robot; buttons readable on any background */
+.explore .readout{top:auto;bottom:14px;right:14px;padding:8px 14px;border-radius:12px;background:rgba(10,10,14,.78);text-shadow:none}
+.explore .readout:empty{display:none}
+.explore .readout b{font-size:clamp(24px,2vw,32px)!important}.explore .readout span{font-size:16px}
+.pane-actions .mini{background:rgba(14,15,20,.85);color:#fff;backdrop-filter:none}.pane-actions .mini:hover{background:#2a2b33}.pane-actions .mini.hot{background:var(--amber);color:#1b0e02}
+@media (max-width:820px){.explore .pane-actions{left:12px;bottom:78px}.explore .readout{right:12px;bottom:12px}.loop-pane .pane-tag{max-width:calc(58% - 48px);font-size:15px;line-height:1.25}}
+/* story: on a phone the step-6 numbers sit inside the caption card; the provenance line gets a backing so markers never sit on bare text */
+.cap .hud{position:static;inset:auto;background:none;backdrop-filter:none;padding:0;margin-top:2px;text-align:left;border-radius:0}
+.provenance{background:rgba(10,10,14,.6);padding:6px 10px;border-radius:8px}
